@@ -2,6 +2,15 @@
 # must survive shrinking even though nothing in the app calls them directly.
 -keep class com.mithun.geoalarm.** { *; }
 
+# Keep GeneratedPluginRegistrant and all Android plugins so reflection-based
+# plugin registration and R8 minification never drop a plugin at runtime.
+-keep class io.flutter.plugins.GeneratedPluginRegistrant { *; }
+-keep class io.flutter.plugins.** { *; }
+-keep class com.github.dart_lang.jni.** { *; }
+-keep class com.github.dart_lang.jni_flutter.** { *; }
+-keep class dev.fluttercommunity.plus.packageinfo.** { *; }
+-keep class com.baseflow.permissionhandler.** { *; }
+
 # Flutter's own embedding classes must not be stripped — except the two
 # classes that exist solely to support Play Store "deferred components"
 # (dynamic feature delivery), which this app doesn't use:

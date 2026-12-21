@@ -16,11 +16,17 @@ Future<void> main() async {
   // first is the one it keeps for the run. Losing that race would mean tiles
   // cached where Android may delete them, expiring after a day instead of a
   // month — the offline map quietly not working.
-  await OfflineMaps.initialise();
+  try {
+    await OfflineMaps.initialise();
+  } catch (_) {}
   final themeController = ThemeController();
-  await themeController.load();
+  try {
+    await themeController.load();
+  } catch (_) {}
   final unitController = UnitController();
-  await unitController.load();
+  try {
+    await unitController.load();
+  } catch (_) {}
   runApp(
     GeoAlarmApp(
       themeController: themeController,
