@@ -82,4 +82,24 @@ void main() {
     expect(wideZooms.first, lessThan(11));
     expect(wideZooms, contains(15));
   });
+
+  test('generates valid tile URLs for Google Maps and Satellite styles', () {
+    final mapUrls = OfflineMaps.tileUrlsAround(
+      latitude: 23.8103,
+      longitude: 90.4125,
+      radiusMetres: 10,
+      zoom: 13,
+      urlTemplate: MapStyle.googleStandard.urlTemplate,
+    );
+    expect(mapUrls, ['https://mt1.google.com/vt/lyrs=m&x=6153&y=3537&z=13']);
+
+    final hybridUrls = OfflineMaps.tileUrlsAround(
+      latitude: 23.8103,
+      longitude: 90.4125,
+      radiusMetres: 10,
+      zoom: 13,
+      urlTemplate: MapStyle.googleHybrid.urlTemplate,
+    );
+    expect(hybridUrls, ['https://mt1.google.com/vt/lyrs=y&x=6153&y=3537&z=13']);
+  });
 }

@@ -36,16 +36,37 @@ double zoomForRadius(double radiusMeters) {
 }
 
 /// A raster tile source.
-///
-/// Every option here renders OpenStreetMap data and is served by a project
-/// that publishes its own stack, so the app stays free software end to end.
-/// Satellite imagery is deliberately absent: every provider of it (Google,
-/// Esri, Bing, Mapbox) is a proprietary service, and depending on one would
-/// undo that for a feature this app does not need.
 enum MapStyle {
+  googleStandard(
+    id: 'google_standard',
+    label: 'Google Maps',
+    description: 'Roads, places and landmarks',
+    urlTemplate: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+    attribution: '© Google Maps',
+    invertsForDarkTheme: true,
+    maxNativeZoom: 19,
+  ),
+  googleHybrid(
+    id: 'google_hybrid',
+    label: 'Satellite (Hybrid)',
+    description: 'Google satellite imagery with roads and labels',
+    urlTemplate: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+    attribution: '© Google Satellite',
+    invertsForDarkTheme: false,
+    maxNativeZoom: 19,
+  ),
+  googleSatellite(
+    id: 'google_satellite',
+    label: 'Satellite',
+    description: 'Clean Google satellite imagery',
+    urlTemplate: 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+    attribution: '© Google Satellite',
+    invertsForDarkTheme: false,
+    maxNativeZoom: 19,
+  ),
   standard(
     id: 'standard',
-    label: 'Standard',
+    label: 'OpenStreetMap',
     description: 'The usual OpenStreetMap look',
     urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '© OpenStreetMap',
@@ -105,7 +126,7 @@ enum MapStyle {
   final int maxNativeZoom;
 
   static MapStyle fromId(String? id) =>
-      values.firstWhere((s) => s.id == id, orElse: () => standard);
+      values.firstWhere((s) => s.id == id, orElse: () => googleStandard);
 }
 
 /// Remembers the chosen style. Kept device-local like everything else here.
@@ -148,7 +169,7 @@ final TileUpdateTransformer _tileDebounce = TileUpdateTransformers.debounce(
 
 /// Shared tile layer, so both map screens stay consistent and neither forgets
 /// the attribution, the User-Agent or the retry behaviour.
-Widget buildTileLayer(BuildContext context, {MapStyle style = MapStyle.standard}) {
+Widget buildTileLayer(BuildContext context, {MapStyle style = MapStyle.googleStandard}) {
   final isDark = Theme.of(context).brightness == Brightness.dark;
 
   final layer = TileLayer(
@@ -186,7 +207,7 @@ Widget buildTileLayer(BuildContext context, {MapStyle style = MapStyle.standard}
 /// which would sit on top of the built-in bottom-right attribution and hide
 /// it entirely. The caller positions this where it stays visible.
 class MapAttribution extends StatelessWidget {
-  const MapAttribution({super.key, this.style = MapStyle.standard});
+  const MapAttribution({super.key, this.style = MapStyle.googleStandard});
 
   final MapStyle style;
 
@@ -209,52 +230,40 @@ class MapAttribution extends StatelessWidget {
   }
 }
 
-/// Lets the user pick a style, and explains why satellite is not on offer:
-/// people do ask, and "we left it out on purpose" reads better than silence.
+/// Lets the user pick a map style, including Google Maps and Satellite views.
 Future<MapStyle?> showMapStyleSheet(BuildContext context, MapStyle current) {
   return showModalBottomSheet<MapStyle>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     builder: (context) {
       final scheme = Theme.of(context).colorScheme;
       return SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Row(
-                children: [
-                  Text('Map style', style: Theme.of(context).textTheme.titleMedium),
-                ],
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Row(
+                  children: [
+                    Text('Map style', style: Theme.of(context).textTheme.titleMedium),
+                  ],
+                ),
               ),
-            ),
-            // A plain tile with a tick rather than RadioListTile, whose
-            // groupValue/onChanged pair is deprecated in favour of a
-            // RadioGroup ancestor. A sheet that closes on tap does not need
-            // the extra widget to express one choice out of four.
-            for (final style in MapStyle.values)
-              ListTile(
-                selected: style == current,
-                title: Text(style.label),
-                subtitle: Text(style.description),
-                trailing: style == current
-                    ? Icon(Icons.check, color: scheme.primary)
-                    : null,
-                onTap: () => Navigator.of(context).pop(style),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-              child: Text(
-                'No satellite view: every provider of satellite imagery is a '
-                'closed service, and GeoAlarm keeps to open data so it '
-                'works without any account or tracking.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-              ),
-            ),
-          ],
+              for (final style in MapStyle.values)
+                ListTile(
+                  selected: style == current,
+                  title: Text(style.label),
+                  subtitle: Text(style.description),
+                  trailing: style == current
+                      ? Icon(Icons.check, color: scheme.primary)
+                      : null,
+                  onTap: () => Navigator.of(context).pop(style),
+                ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       );
     },

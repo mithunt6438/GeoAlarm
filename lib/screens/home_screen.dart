@@ -57,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   PermissionStatusSummary? _permissions;
   bool _loading = true;
   bool _locating = false;
-  MapStyle _mapStyle = MapStyle.standard;
+  MapStyle _mapStyle = MapStyle.googleStandard;
 
   /// How far the alarm sheet is drawn up, as a fraction of screen height.
   /// Held as a [ValueNotifier] so dragging the sheet updates only the floating
@@ -325,6 +325,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
       ),
     );
+    await _syncMapStyle();
     if (picked == null || !mounted) return;
 
     final alarm = LocationAlarm(
@@ -475,6 +476,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
       ),
     );
+    await _syncMapStyle();
     if (picked == null || !mounted) return;
 
     final updated = alarm.copyWith(
@@ -586,6 +588,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final height = MediaQuery.of(context).size.height;
     final clamped = extent.clamp(_sheetCollapsed, _controlsFadeAt);
     return height * clamped + 12;
+  }
+
+  Future<void> _syncMapStyle() async {
+    final style = await MapStyleStore.load();
+    if (mounted && style != _mapStyle) setState(() => _mapStyle = style);
   }
 
   Future<void> _pickMapStyle() async {

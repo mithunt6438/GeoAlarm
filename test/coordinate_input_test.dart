@@ -45,6 +45,24 @@ void main() {
       expectPoint('geo:23.8103,90.4125;u=35', 23.8103, 90.4125);
     });
 
+    test('from Google Maps URLs', () {
+      expectPoint(
+        'https://www.google.com/maps/@12.9716,77.5946,15z',
+        12.9716,
+        77.5946,
+      );
+      expectPoint(
+        'https://maps.google.com/?q=12.9716,77.5946',
+        12.9716,
+        77.5946,
+      );
+      expectPoint(
+        'https://www.google.com/maps/search/?api=1&query=foo&center=-33.8688,151.2093',
+        -33.8688,
+        151.2093,
+      );
+    });
+
     test('at the edges of the world', () {
       expectPoint('0, 0', 0, 0);
       expectPoint('90, 180', 90, 180);

@@ -131,7 +131,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
   ActiveTimeWindow? _activeWindow;
   int _triggerOnEntry = 1;
   bool _autoEndOnExit = false;
-  MapStyle _mapStyle = MapStyle.standard;
+  MapStyle _mapStyle = MapStyle.googleStandard;
 
   late LatLng _center = widget.initialCenter;
   List<PlaceResult> _results = const [];
@@ -211,6 +211,13 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
     MapStyleStore.load().then((style) {
       if (mounted) setState(() => _mapStyle = style);
     });
+  }
+
+  Future<void> _pickMapStyle() async {
+    final picked = await showMapStyleSheet(context, _mapStyle);
+    if (picked == null || !mounted) return;
+    setState(() => _mapStyle = picked);
+    await MapStyleStore.save(picked);
   }
 
   @override
@@ -731,9 +738,14 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
                 )
               else
                 const Padding(
-                  padding: EdgeInsets.only(right: 12),
+                  padding: EdgeInsets.only(right: 4),
                   child: Icon(Icons.search),
                 ),
+              IconButton(
+                icon: const Icon(Icons.layers_outlined),
+                tooltip: 'Map style',
+                onPressed: _pickMapStyle,
+              ),
             ],
           ),
         ),

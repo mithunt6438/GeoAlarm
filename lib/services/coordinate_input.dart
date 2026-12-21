@@ -32,6 +32,27 @@ LatLng? parseCoordinates(String input) {
       text = text.substring(4).split(';').first;
     }
 
+    // Google Maps URLs containing @lat,lng or q=/ll=/center=lat,lng.
+    final lower = text.toLowerCase();
+    if (lower.contains('google.com/maps') || lower.contains('maps.google.')) {
+      final match = RegExp(
+        r'(?:@|[?&](?:q|ll|center)=)(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)',
+      ).firstMatch(text);
+      if (match != null) {
+        final lat = double.tryParse(match.group(1)!);
+        final lng = double.tryParse(match.group(2)!);
+        if (lat != null &&
+            lng != null &&
+            lat.isFinite &&
+            lng.isFinite &&
+            lat.abs() <= 90 &&
+            lng.abs() <= 180) {
+          return LatLng(lat, lng);
+        }
+      }
+      return null;
+    }
+
     // Comma first, because "23.81, 90.41" contains both separators and the
     // comma is the one that means something.
     final int split;
