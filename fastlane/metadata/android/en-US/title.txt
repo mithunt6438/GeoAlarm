@@ -1,1 +1,1 @@
-LocReminder
+GeoAlarm

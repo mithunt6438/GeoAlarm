@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.Manifest
 import android.app.Notification
@@ -535,7 +535,7 @@ class LocationWatchService : Service() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
         fixWakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "locreminder:WatchFixWakeLock",
+            "geoalarm:WatchFixWakeLock",
         ).apply { acquire(RECOVERY_WAKELOCK_MILLIS) }
         handler.postDelayed(releaseFixWakeLockRunnable, RECOVERY_WAKELOCK_MILLIS)
     }
@@ -1140,8 +1140,8 @@ class LocationWatchService : Service() {
 
     companion object {
         private const val TAG = "LocationWatchService"
-        const val ACTION_STOP = "com.zaifears.locreminder.action.STOP_WATCH"
-        const val ACTION_WATCHDOG_CHECK = "com.zaifears.locreminder.action.WATCHDOG_CHECK"
+        const val ACTION_STOP = "com.mithun.geoalarm.action.STOP_WATCH"
+        const val ACTION_WATCHDOG_CHECK = "com.mithun.geoalarm.action.WATCHDOG_CHECK"
         private const val NOTIFICATION_ID = 4203
         private const val RECOVERY_WAKELOCK_MILLIS = 45_000L
         private const val WATCHDOG_MIN_INTERVAL_MILLIS = 3 * 60 * 1000L

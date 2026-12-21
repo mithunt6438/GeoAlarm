@@ -94,17 +94,17 @@ const _defaultFullScreenSteps = <OemStep>[
   OemStep(
     title: 'Allow Full-screen notifications (Android 14+)',
     path:
-        'Settings > Apps > Special app access > Full screen notifications (or Manage full screen intents) > LocReminder > Allow',
+        'Settings > Apps > Special app access > Full screen notifications (or Manage full screen intents) > GeoAlarm > Allow',
   ),
   OemStep(
     title: 'Show notifications on lock screen',
     path:
-        'Settings > Apps > LocReminder > Notifications > Location alarms > Lock screen > Show all notification content',
+        'Settings > Apps > GeoAlarm > Notifications > Location alarms > Lock screen > Show all notification content',
   ),
   OemStep(
     title: 'Enable Pop on screen / Banners',
     path:
-        'Settings > Apps > LocReminder > Notifications > Location alarms > turn on Pop on screen',
+        'Settings > Apps > GeoAlarm > Notifications > Location alarms > turn on Pop on screen',
   ),
 ];
 
@@ -119,34 +119,34 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Show on Lock screen',
         path:
-            'Settings > Apps > Manage apps > LocReminder > Other permissions > Show on Lock screen > Always allow',
+            'Settings > Apps > Manage apps > GeoAlarm > Other permissions > Show on Lock screen > Always allow',
       ),
       OemStep(
         title: 'Allow Display pop-up windows while running in the background',
         path:
-            'Settings > Apps > Manage apps > LocReminder > Other permissions > Display pop-up windows while running in the background > Always allow',
+            'Settings > Apps > Manage apps > GeoAlarm > Other permissions > Display pop-up windows while running in the background > Always allow',
       ),
       OemStep(
         title: 'Enable Lock screen & Floating notifications',
         path:
-            'Settings > Apps > Manage apps > LocReminder > Notifications > turn on Lock screen notifications & Floating notifications (and inside "Location alarms")',
+            'Settings > Apps > Manage apps > GeoAlarm > Notifications > turn on Lock screen notifications & Floating notifications (and inside "Location alarms")',
       ),
       OemStep(
         title: 'Allow Full screen intents (HyperOS / Android 14+)',
         path:
-            'Settings > Apps > Special app access > Full screen intents > LocReminder > Allow',
+            'Settings > Apps > Special app access > Full screen intents > GeoAlarm > Allow',
       ),
     ],
     steps: [
       OemStep(
         title: 'Turn on Autostart (or Background autostart)',
         path:
-            'Settings > Apps > Manage apps > LocReminder > Autostart (or Background autostart)',
+            'Settings > Apps > Manage apps > GeoAlarm > Autostart (or Background autostart)',
       ),
       OemStep(
         title: 'Set Battery saver to No restrictions',
         path:
-            'Settings > Apps > Manage apps > LocReminder > Battery saver > No restrictions',
+            'Settings > Apps > Manage apps > GeoAlarm > Battery saver > No restrictions',
       ),
       OemStep(
         title: 'Avoid system-wide Battery Saver on critical journeys',
@@ -156,11 +156,11 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Show on Lock screen & Background pop-ups',
         path:
-            'Settings > Apps > Manage apps > LocReminder > Other permissions > enable "Show on Lock screen" & "Display pop-up windows while running in the background"',
+            'Settings > Apps > Manage apps > GeoAlarm > Other permissions > enable "Show on Lock screen" & "Display pop-up windows while running in the background"',
       ),
       OemStep(
         title: 'Lock the app in Recents',
-        path: 'Open Recents, long-press or pull down on LocReminder, tap the lock icon',
+        path: 'Open Recents, long-press or pull down on GeoAlarm, tap the lock icon',
       ),
     ],
   ),
@@ -174,33 +174,33 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen alerts (One UI 6 / Android 14+)',
         path:
-            'Settings > Apps > Three-dot menu > Special access > Full screen alerts > turn on LocReminder',
+            'Settings > Apps > Three-dot menu > Special access > Full screen alerts > turn on GeoAlarm',
       ),
       OemStep(
         title: 'Show notifications on Lock screen',
         path:
-            'Settings > Apps > LocReminder > Notifications > Notification categories > Location alarms > Lock screen > Show content',
+            'Settings > Apps > GeoAlarm > Notifications > Notification categories > Location alarms > Lock screen > Show content',
       ),
       OemStep(
         title: 'Enable Show as pop-up',
         path:
-            'Settings > Apps > LocReminder > Notifications > Notification categories > Location alarms > turn on Show as pop-up',
+            'Settings > Apps > GeoAlarm > Notifications > Notification categories > Location alarms > turn on Show as pop-up',
       ),
     ],
     steps: [
       OemStep(
         title: 'Add to Never sleeping apps',
         path:
-            'Settings > Battery > Background usage limits > Never sleeping apps > + > add LocReminder',
+            'Settings > Battery > Background usage limits > Never sleeping apps > + > add GeoAlarm',
       ),
       OemStep(
         title: 'Set battery to Unrestricted',
-        path: 'Settings > Apps > LocReminder > Battery > Unrestricted',
+        path: 'Settings > Apps > GeoAlarm > Battery > Unrestricted',
       ),
       OemStep(
         title: 'Allow alarm in Do Not Disturb',
         path:
-            'Settings > Notifications > Do not disturb > App notifications > Add LocReminder',
+            'Settings > Notifications > Do not disturb > App notifications > Add GeoAlarm',
       ),
     ],
   ),
@@ -214,33 +214,33 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen notifications (Android 14+)',
         path:
-            'Settings > Apps > Special app access > Full screen notifications > LocReminder > Allow',
+            'Settings > Apps > Special app access > Full screen notifications > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Allow Lock screen & Banner notifications',
         path:
-            'Settings > Apps > App management > LocReminder > Manage notifications > Location alarms > enable Lock screen & Banner',
+            'Settings > Apps > App management > GeoAlarm > Manage notifications > Location alarms > enable Lock screen & Banner',
       ),
       OemStep(
         title: 'Allow Display over other apps if prompted',
         path:
-            'Settings > Apps > Special app access > Display over other apps > LocReminder',
+            'Settings > Apps > Special app access > Display over other apps > GeoAlarm',
       ),
     ],
     steps: [
       OemStep(
         title: 'Allow Auto-startup',
         path:
-            'Settings > Apps > App management > LocReminder > Allow Auto-startup',
+            'Settings > Apps > App management > GeoAlarm > Allow Auto-startup',
       ),
       OemStep(
         title: 'Allow background activity',
         path:
-            'Settings > Battery > App battery management > LocReminder > Allow background activity',
+            'Settings > Battery > App battery management > GeoAlarm > Allow background activity',
       ),
       OemStep(
         title: 'Lock the app in Recents',
-        path: 'Open Recents, tap the three-dot menu on LocReminder, tap Lock',
+        path: 'Open Recents, tap the three-dot menu on GeoAlarm, tap Lock',
       ),
     ],
   ),
@@ -254,33 +254,33 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Display on lock screen & Background pop-ups',
         path:
-            'Settings > Apps > View all apps > LocReminder > Permissions > All permissions > enable "Display on lock screen" & "Pop-up window in background"',
+            'Settings > Apps > View all apps > GeoAlarm > Permissions > All permissions > enable "Display on lock screen" & "Pop-up window in background"',
       ),
       OemStep(
         title: 'Allow Full screen notifications (Android 14+)',
         path:
-            'Settings > Apps > Special app access > Full screen notifications > LocReminder > Allow',
+            'Settings > Apps > Special app access > Full screen notifications > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Enable Lock screen & Floating notifications',
         path:
-            'Settings > Apps > LocReminder > Notifications > Location alarms > enable On lock screen & Floating notifications',
+            'Settings > Apps > GeoAlarm > Notifications > Location alarms > enable On lock screen & Floating notifications',
       ),
     ],
     steps: [
       OemStep(
         title: 'Allow high background power use',
         path:
-            'Settings > Battery > Background power consumption management > LocReminder > High background power usage',
+            'Settings > Battery > Background power consumption management > GeoAlarm > High background power usage',
       ),
       OemStep(
         title: 'Allow Autostart & Display on lock screen',
         path:
-            'Settings > Apps > Permission manager > Autostart & Display on lock screen > LocReminder',
+            'Settings > Apps > Permission manager > Autostart & Display on lock screen > GeoAlarm',
       ),
       OemStep(
         title: 'Lock the app in Recents',
-        path: 'Open Recents, swipe down or tap the menu on LocReminder to lock it',
+        path: 'Open Recents, swipe down or tap the menu on GeoAlarm to lock it',
       ),
     ],
   ),
@@ -294,22 +294,22 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen notifications (Android 14+)',
         path:
-            'Settings > Apps > Special app access > Full screen notifications > LocReminder > Allow',
+            'Settings > Apps > Special app access > Full screen notifications > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Enable Lock screen & Banner notifications',
         path:
-            'Settings > Apps > App management > LocReminder > Manage notifications > Location alarms > enable Lock screen & Banner',
+            'Settings > Apps > App management > GeoAlarm > Manage notifications > Location alarms > enable Lock screen & Banner',
       ),
     ],
     steps: [
       OemStep(
         title: 'Allow background activity & Don\'t optimize',
-        path: 'Settings > Apps > App management > LocReminder > Battery usage > Allow background activity',
+        path: 'Settings > Apps > App management > GeoAlarm > Battery usage > Allow background activity',
       ),
       OemStep(
         title: 'Allow Auto-launch',
-        path: 'Settings > Apps > Auto-launch > LocReminder',
+        path: 'Settings > Apps > Auto-launch > GeoAlarm',
       ),
       OemStep(
         title: 'Disable Sleep standby optimization',
@@ -328,7 +328,7 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen notifications (Android 14+)',
         path:
-            'Settings > Apps > Special app access > Full screen notifications > LocReminder > Allow',
+            'Settings > Apps > Special app access > Full screen notifications > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Show notifications on lock screen',
@@ -338,13 +338,13 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Enable Pop on screen for Location alarms',
         path:
-            'Settings > Apps > See all apps > LocReminder > Notifications > Location alarms > Pop on screen',
+            'Settings > Apps > See all apps > GeoAlarm > Notifications > Location alarms > Pop on screen',
       ),
     ],
     steps: [
       OemStep(
         title: 'Set battery usage to Unrestricted',
-        path: 'Settings > Apps > See all apps > LocReminder > App battery usage > Unrestricted',
+        path: 'Settings > Apps > See all apps > GeoAlarm > App battery usage > Unrestricted',
       ),
     ],
   ),
@@ -359,18 +359,18 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen notifications (Android 14+)',
         path:
-            'Settings > Apps > Special app access > Full screen notifications > LocReminder > Allow',
+            'Settings > Apps > Special app access > Full screen notifications > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Allow Lock screen & Pop on screen alerts',
         path:
-            'Settings > Apps > All apps > LocReminder > Notifications > Location alarms > Pop on screen & Lock screen',
+            'Settings > Apps > All apps > GeoAlarm > Notifications > Location alarms > Pop on screen & Lock screen',
       ),
     ],
     steps: [
       OemStep(
         title: 'Set battery usage to Unrestricted',
-        path: 'Settings > Apps > LocReminder > App battery usage > Unrestricted',
+        path: 'Settings > Apps > GeoAlarm > App battery usage > Unrestricted',
       ),
     ],
   ),
@@ -385,18 +385,18 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen notifications (Android 14+)',
         path:
-            'Settings > Apps > Special app access > Full screen notifications > LocReminder > Allow',
+            'Settings > Apps > Special app access > Full screen notifications > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Enable Pop on screen & Lock screen display',
         path:
-            'Settings > Apps > All apps > LocReminder > Notifications > Location alarms > Pop on screen',
+            'Settings > Apps > All apps > GeoAlarm > Notifications > Location alarms > Pop on screen',
       ),
     ],
     steps: [
       OemStep(
         title: 'Set battery usage to Unrestricted',
-        path: 'Settings > Apps > LocReminder > App battery usage > Unrestricted',
+        path: 'Settings > Apps > GeoAlarm > App battery usage > Unrestricted',
       ),
     ],
   ),
@@ -409,23 +409,23 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Enable Lock screen & Banner notifications',
         path:
-            'Settings > Apps > Apps > LocReminder > Notifications > Location alarms > enable Lock screen notifications & Banners',
+            'Settings > Apps > Apps > GeoAlarm > Notifications > Location alarms > enable Lock screen notifications & Banners',
       ),
       OemStep(
         title: 'Allow Draw over other apps / Dropzone',
         path:
-            'Settings > Apps > Apps > LocReminder > Permissions > Dropzone / Draw over other apps > Allow',
+            'Settings > Apps > Apps > GeoAlarm > Permissions > Dropzone / Draw over other apps > Allow',
       ),
     ],
     steps: [
       OemStep(
         title: 'Set App launch to Manage manually',
         path:
-            'Settings > Battery > App launch > LocReminder > Manage manually > turn on Auto-launch, Secondary launch & Run in background',
+            'Settings > Battery > App launch > GeoAlarm > Manage manually > turn on Auto-launch, Secondary launch & Run in background',
       ),
       OemStep(
         title: 'Lock the app in Recents',
-        path: 'Open Recents, swipe down on LocReminder to lock it',
+        path: 'Open Recents, swipe down on GeoAlarm to lock it',
       ),
     ],
   ),
@@ -438,23 +438,23 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen notifications & Lock screen alerts',
         path:
-            'Settings > Apps > Apps > LocReminder > Notifications > Location alarms > enable Lock screen & Banners',
+            'Settings > Apps > Apps > GeoAlarm > Notifications > Location alarms > enable Lock screen & Banners',
       ),
       OemStep(
         title: 'Allow Display over other apps',
         path:
-            'Settings > Apps > Special access > Display over other apps > LocReminder > Allow',
+            'Settings > Apps > Special access > Display over other apps > GeoAlarm > Allow',
       ),
     ],
     steps: [
       OemStep(
         title: 'Set App launch to Manage manually',
         path:
-            'Settings > Battery > App launch > LocReminder > Manage manually > turn on all three options',
+            'Settings > Battery > App launch > GeoAlarm > Manage manually > turn on all three options',
       ),
       OemStep(
         title: 'Set battery to No restrictions',
-        path: 'Settings > Apps > Apps > LocReminder > Power usage details > App launch',
+        path: 'Settings > Apps > Apps > GeoAlarm > Power usage details > App launch',
       ),
     ],
   ),
@@ -467,26 +467,26 @@ const _vendorProfiles = <_VendorProfile>[
       OemStep(
         title: 'Allow Full screen notifications (Android 14+)',
         path:
-            'Settings > App management > Special app access > Full screen notifications > LocReminder > Allow',
+            'Settings > App management > Special app access > Full screen notifications > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Enable Lock screen & Banner notifications',
         path:
-            'Settings > App management > App list > LocReminder > Notifications > Location alarms > Lock screen & Banners',
+            'Settings > App management > App list > GeoAlarm > Notifications > Location alarms > Lock screen & Banners',
       ),
     ],
     steps: [
       OemStep(
         title: 'Allow Auto-start in Phone Master',
-        path: 'Phone Master > Toolbox > Auto-start management > enable LocReminder',
+        path: 'Phone Master > Toolbox > Auto-start management > enable GeoAlarm',
       ),
       OemStep(
         title: 'Set Battery to Unrestricted',
-        path: 'Settings > App management > App list > LocReminder > Battery > Unrestricted',
+        path: 'Settings > App management > App list > GeoAlarm > Battery > Unrestricted',
       ),
       OemStep(
         title: 'Lock the app in Recents',
-        path: 'Open Recents, pull down or tap the lock icon on LocReminder',
+        path: 'Open Recents, pull down or tap the lock icon on GeoAlarm',
       ),
     ],
   ),
@@ -499,11 +499,11 @@ const _vendorProfiles = <_VendorProfile>[
     steps: [
       OemStep(
         title: 'Allow Auto-start in Mobile Manager',
-        path: 'Settings > Battery > PowerMaster > Auto-start Manager > LocReminder > Allow',
+        path: 'Settings > Battery > PowerMaster > Auto-start Manager > GeoAlarm > Allow',
       ),
       OemStep(
         title: 'Set battery usage to Unrestricted',
-        path: 'Settings > Apps > LocReminder > Battery > Unrestricted',
+        path: 'Settings > Apps > GeoAlarm > Battery > Unrestricted',
       ),
     ],
   ),
@@ -517,7 +517,7 @@ const _vendorProfiles = <_VendorProfile>[
     steps: [
       OemStep(
         title: 'Set battery usage to Unrestricted',
-        path: 'Settings > Apps > LocReminder > Battery > Unrestricted',
+        path: 'Settings > Apps > GeoAlarm > Battery > Unrestricted',
       ),
     ],
   ),
@@ -530,11 +530,11 @@ const _vendorProfiles = <_VendorProfile>[
     steps: [
       OemStep(
         title: 'Allow Autostart and background running',
-        path: 'Settings > Apps > LocReminder > Autostart / Background settings > Allow',
+        path: 'Settings > Apps > GeoAlarm > Autostart / Background settings > Allow',
       ),
       OemStep(
         title: 'Set battery usage to Unrestricted',
-        path: 'Settings > Apps > LocReminder > Battery > Unrestricted',
+        path: 'Settings > Apps > GeoAlarm > Battery > Unrestricted',
       ),
     ],
   ),
@@ -545,16 +545,16 @@ const _vendorProfiles = <_VendorProfile>[
     ],
     name: 'MediaTek / DuraSpeed & Other Android Phones',
     modelsHint: 'Lava, Symphony, Walton, Ulefone, Doogee, Blackview, etc.',
-    note: 'Disable DuraSpeed or battery savers for LocReminder and allow full-screen notifications.',
+    note: 'Disable DuraSpeed or battery savers for GeoAlarm and allow full-screen notifications.',
     fullScreenSteps: _defaultFullScreenSteps,
     steps: [
       OemStep(
-        title: 'Turn DuraSpeed off or allow LocReminder (if present)',
-        path: 'Settings > DuraSpeed (or Special features > DuraSpeed) > enable LocReminder',
+        title: 'Turn DuraSpeed off or allow GeoAlarm (if present)',
+        path: 'Settings > DuraSpeed (or Special features > DuraSpeed) > enable GeoAlarm',
       ),
       OemStep(
         title: 'Set battery usage to Unrestricted',
-        path: 'Settings > Apps > LocReminder > Battery > Unrestricted',
+        path: 'Settings > Apps > GeoAlarm > Battery > Unrestricted',
       ),
     ],
   ),
@@ -607,11 +607,11 @@ class OemService {
           const [
             OemStep(
               title: 'Set battery usage to Unrestricted',
-              path: 'Settings > Apps > LocReminder > Battery > Unrestricted',
+              path: 'Settings > Apps > GeoAlarm > Battery > Unrestricted',
             ),
             OemStep(
               title: 'Allow autostart or background running if listed',
-              path: 'Settings > Apps > LocReminder > Autostart / Background activity',
+              path: 'Settings > Apps > GeoAlarm > Autostart / Background activity',
             ),
           ],
       fullScreenSteps: vendor?.fullScreenSteps ?? _defaultFullScreenSteps,

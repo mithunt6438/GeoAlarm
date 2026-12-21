@@ -68,7 +68,7 @@ class GeocodingService {
   /// silently said 1.0 while the app shipped 1.6.x.
   Future<Map<String, String>> _headers() async => {
         'User-Agent':
-            'LocReminder/${await AppVersion.plain()} (https://github.com/zaifears/locreminder)',
+            'GeoAlarm/${await AppVersion.plain()} (com.mithun.geoalarm)',
       };
 
   Future<void> _throttleNominatim() async {

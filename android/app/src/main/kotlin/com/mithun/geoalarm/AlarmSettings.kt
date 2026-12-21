@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.content.Context
 import android.media.RingtoneManager
@@ -82,7 +82,7 @@ class AlarmSettings(private val context: Context) {
 
     companion object {
         private const val TAG = "AlarmSettings"
-        private const val PREFS_NAME = "locreminder_alarm_settings"
+        private const val PREFS_NAME = "geoalarm_alarm_settings"
         private const val KEY_SOUND_URI = "sound_uri"
         private const val KEY_SOUND_NAME = "sound_name"
         private const val KEY_VIBRATE = "vibrate"

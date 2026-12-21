@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../services/offline_maps.dart';
 
-const _userAgentPackageName = 'com.zaifears.locreminder';
+const _userAgentPackageName = 'com.mithun.geoalarm';
 const _styleKey = 'map_style';
 
 /// Hard limits on how far the map may be zoomed, applied to every map in the
@@ -247,7 +247,7 @@ Future<MapStyle?> showMapStyleSheet(BuildContext context, MapStyle current) {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               child: Text(
                 'No satellite view: every provider of satellite imagery is a '
-                'closed service, and LocReminder keeps to open data so it '
+                'closed service, and GeoAlarm keeps to open data so it '
                 'works without any account or tracking.',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../services/app_version.dart';
 
@@ -21,32 +20,6 @@ class _AboutScreenState extends State<AboutScreen> {
     });
   }
 
-  static final _github = Uri.parse('https://github.com/zaifears/locreminder');
-  static final _coffee = Uri.parse('https://shahoriar.bd/thanks');
-  static final _palestine =
-      Uri.parse('https://revolutionarypapers.org/journal/free-palestine/');
-
-  /// Opens a link, saying so when it cannot be opened.
-  ///
-  /// `launchUrl` reports "no" two different ways — returning false, and
-  /// throwing when nothing on the device claims the scheme at all. Only the
-  /// first was handled, so on a phone with no browser set up a tap did
-  /// nothing and explained nothing.
-  Future<void> _open(BuildContext context, Uri uri) async {
-    final messenger = ScaffoldMessenger.of(context);
-    bool launched;
-    try {
-      launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {
-      launched = false;
-    }
-    if (!launched) {
-      messenger.showSnackBar(
-        SnackBar(content: Text('Could not open $uri')),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -59,32 +32,30 @@ class _AboutScreenState extends State<AboutScreen> {
           Center(
             child: Column(
               children: [
-                // Solid Signal Blue with a white pin, standing in for the
-                // launcher icon: this is the one place in the app that is
-                // simply the product's mark, so it carries the accent at full
-                // strength rather than the pale container tone.
                 Container(
                   width: 96,
                   height: 96,
                   decoration: BoxDecoration(
-                    color: scheme.primary,
+                    color: const Color(0xFF0F172A),
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: [
                       BoxShadow(
-                        color: scheme.primary.withValues(alpha: 0.32),
+                        color: const Color(0xFF14B8A6).withValues(alpha: 0.30),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
                     ],
                   ),
-                  child: Icon(
-                    Icons.location_on,
-                    size: 52,
-                    color: scheme.onPrimary,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(28),
+                    child: Image.asset(
+                      'assets/images/app_logo.png',
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('LocReminder', style: Theme.of(context).textTheme.headlineSmall),
+                Text('GeoAlarm', style: Theme.of(context).textTheme.headlineSmall),
                 const SizedBox(height: 4),
                 Text(
                   _version == null ? 'Version…' : 'Version $_version',
@@ -115,7 +86,7 @@ class _AboutScreenState extends State<AboutScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'Developer',
+            'Owner',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: scheme.primary,
                   fontWeight: FontWeight.w600,
@@ -123,38 +94,14 @@ class _AboutScreenState extends State<AboutScreen> {
           ),
           const SizedBox(height: 8),
           Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const CircleAvatar(
-                    radius: 24,
-                    backgroundImage: AssetImage('assets/images/shahoriar.png'),
-                  ),
-                  title: const Text('Shahoriar Hossain'),
-                  subtitle: const Text('zaifears'),
-                ),
-                const Divider(height: 1),
-                // GitHub only. The personal site and email address were
-                // here too; issues are a better route for anything about the
-                // app, and the two are no longer published in the app itself.
-                ListTile(
-                  iconColor: scheme.primary,
-                  leading: const Icon(Icons.code),
-                  title: const Text('GitHub'),
-                  subtitle: const Text('github.com/zaifears/locreminder'),
-                  trailing: const Icon(Icons.open_in_new, size: 18),
-                  onTap: () => _open(context, _github),
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  iconColor: scheme.primary,
-                  leading: const Icon(Icons.coffee),
-                  title: const Text('Buy me a coffee'),
-                  subtitle: const Text('shahoriar.bd/thanks'),
-                  trailing: const Icon(Icons.open_in_new, size: 18),
-                  onTap: () => _open(context, _coffee),
-                ),
-              ],
+            child: ListTile(
+              leading: CircleAvatar(
+                radius: 24,
+                backgroundColor: scheme.primaryContainer,
+                child: Icon(Icons.person, color: scheme.onPrimaryContainer),
+              ),
+              title: const Text('Mithun'),
+              subtitle: const Text('Personal build • com.mithun.geoalarm'),
             ),
           ),
           const SizedBox(height: 24),
@@ -172,9 +119,9 @@ class _AboutScreenState extends State<AboutScreen> {
               child: Text(
                 'Map data and search © OpenStreetMap contributors, available '
                 'under the Open Database License.\n\n'
-                'LocReminder\'s source code is open source under the MIT '
-                'licence. The app icon, logo and name remain © Shahoriar '
-                'Hossain, all rights reserved.',
+                'GeoAlarm is built from MIT-licensed open-source code '
+                '(original copyright © 2026 Shahoriar Hossain), rebranded '
+                'with custom name, package and artwork for Mithun.',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,
                       height: 1.5,
@@ -182,39 +129,7 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 28),
-          _buildPalestineBanner(context),
         ],
-      ),
-    );
-  }
-
-  /// The artwork is dark ink on a transparent background, so on a dark theme
-  /// it would all but vanish against the surface behind it. Painting a light
-  /// card underneath keeps it legible either way, and reads as a deliberate
-  /// frame rather than an accident.
-  Widget _buildPalestineBanner(BuildContext context) {
-    return Semantics(
-      link: true,
-      label: 'Free Palestine. Opens revolutionarypapers.org in your browser.',
-      child: Material(
-        color: const Color(0xFFF5F1EA),
-        borderRadius: BorderRadius.circular(16),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => _open(context, _palestine),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Image.asset(
-              'assets/images/free_palestine.png',
-              fit: BoxFit.contain,
-              // Excluded from semantics because the Semantics wrapper above
-              // already describes the whole tappable banner; announcing it
-              // twice would just be noise for a screen reader.
-              excludeFromSemantics: true,
-            ),
-          ),
-        ),
       ),
     );
   }

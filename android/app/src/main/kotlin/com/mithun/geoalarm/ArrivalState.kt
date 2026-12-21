@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.content.Context
 
@@ -199,7 +199,7 @@ class ArrivalState(context: Context) {
     }
 
     private companion object {
-        const val PREFS_NAME = "locreminder_arrival_state"
+        const val PREFS_NAME = "geoalarm_arrival_state"
         const val KEY_SEEN = "seen"
         const val KEY_SUPPRESSED = "suppressed"
         const val KEY_LAST_RUNG_PREFIX = "last_rung_"

@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.app.Activity
 import android.content.BroadcastReceiver

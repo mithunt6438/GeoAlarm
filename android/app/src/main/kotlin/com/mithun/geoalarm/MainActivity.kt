@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -16,7 +16,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    private val channelName = "com.zaifears.locreminder/alarms"
+    private val channelName = "com.mithun.geoalarm/alarms"
 
     /** Held across the sound-picker activity result, then completed. */
     private var pendingSoundResult: MethodChannel.Result? = null

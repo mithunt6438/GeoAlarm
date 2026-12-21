@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -11,9 +11,9 @@ import android.provider.Settings
 import androidx.core.app.NotificationCompat
 
 object NotificationHelper {
-    const val ALARM_CHANNEL_ID = "locreminder_alarm_channel"
-    const val REMINDER_CHANNEL_ID = "locreminder_reminder_channel"
-    const val WATCH_CHANNEL_ID = "locreminder_watch_channel"
+    const val ALARM_CHANNEL_ID = "geoalarm_alarm_channel"
+    const val REMINDER_CHANNEL_ID = "geoalarm_reminder_channel"
+    const val WATCH_CHANNEL_ID = "geoalarm_watch_channel"
     const val FALLBACK_NOTIFICATION_ID = 4202
     const val WATCH_STOPPED_NOTIFICATION_ID = 4204
     const val LOCATION_OFF_NOTIFICATION_ID = 4205

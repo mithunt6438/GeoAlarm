@@ -48,8 +48,8 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
 
   @override
   Widget build(BuildContext context) {
-    final controller = LocReminderApp.themeOf(context);
-    final unitController = LocReminderApp.unitOf(context);
+    final controller = GeoAlarmApp.themeOf(context);
+    final unitController = GeoAlarmApp.unitOf(context);
     final status = _status;
 
     return Scaffold(

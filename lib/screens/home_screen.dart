@@ -700,7 +700,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void _showAlarmPreview(LocationAlarm alarm) {
-    final unit = LocReminderApp.unitOf(context).value;
+    final unit = GeoAlarmApp.unitOf(context).value;
     final distance = _distanceTo(alarm);
     final zonePhrase = alarm.isExitTrigger
         ? 'rings on leaving ${formatRadiusWithUnit(alarm.radiusMeters, unit)}'
@@ -1134,7 +1134,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: ValueListenableBuilder<DistanceUnit>(
-                    valueListenable: LocReminderApp.unitOf(context),
+                    valueListenable: GeoAlarmApp.unitOf(context),
                     builder: (context, unit, _) => SliverList.builder(
                       itemCount: _alarms.length,
                       itemBuilder: (context, index) {

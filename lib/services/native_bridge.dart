@@ -10,7 +10,7 @@ import '../models/location_alarm.dart';
 /// uses the platform APIs only — no Google Play Services — so the app also
 /// works on devices with no Google services at all.
 class NativeBridge {
-  static const _channel = MethodChannel('com.zaifears.locreminder/alarms');
+  static const _channel = MethodChannel('com.mithun.geoalarm/alarms');
 
   Future<void> addAlarm(LocationAlarm alarm) {
     return _channel.invokeMethod<void>('addAlarm', {
@@ -109,7 +109,7 @@ class NativeBridge {
   }
 
   /// Opens the Android system notification channel settings for the Location
-  /// Alarms channel (`locreminder_alarm_channel`).
+  /// Alarms channel (`geoalarm_alarm_channel`).
   Future<bool> openAlarmChannelSettings() async {
     final result = await _channel.invokeMethod<bool>('openAlarmChannelSettings');
     return result ?? false;

@@ -28,7 +28,7 @@ val releaseStoreFilePath = signingProperty("storeFile", "RELEASE_STORE_FILE")
 val hasReleaseSigning = releaseStoreFilePath != null
 
 android {
-    namespace = "com.zaifears.locreminder"
+    namespace = "com.mithun.geoalarm"
     compileSdk = flutter.compileSdkVersion
     // Pinned to a literal rather than flutter.ndkVersion. The version this
     // resolves to is what compiles libdartjni.so, and that library was the
@@ -44,8 +44,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zaifears.locreminder"
-        minSdk = 23
+        applicationId = "com.mithun.geoalarm"
+        minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

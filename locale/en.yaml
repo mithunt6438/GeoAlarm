@@ -1,4 +1,4 @@
-# The English source of every string in LocReminder.
+# The English source of every string in GeoAlarm.
 #
 # ADDING A LANGUAGE
 #   1. Copy this file to locale/<code>.yaml  (bn for Bangla, hi for Hindi...)
@@ -14,7 +14,7 @@
 # YOU MAY LEAVE ANYTHING OUT. A key you skip falls back to English, so a
 # half-finished translation still works and is still worth sending.
 #
-# DO NOT TRANSLATE: LocReminder, OpenStreetMap, OpenTopoMap, or the names of
+# DO NOT TRANSLATE: GeoAlarm, OpenStreetMap, OpenTopoMap, or the names of
 # phone makers and their software (Xiaomi, MIUI, HyperOS, Samsung, OnePlus).
 # Those appear in English on the phone itself, so translating them here would
 # send people looking for a setting they cannot find.
@@ -48,7 +48,7 @@ alarm:
   channel_reminder_name: Location notifications
   channel_reminder_description: Standard notifications when you arrive near a saved destination
   channel_watch_name: Watching for destinations
-  channel_watch_description: Shows while LocReminder is watching for your destination
+  channel_watch_description: Shows while GeoAlarm is watching for your destination
 
   reminder_notification_title: You're near {place}
   reminder_notification_body: You've arrived at your destination.
@@ -57,7 +57,7 @@ alarm:
 
   notify_arrived_body: Tap to open your alarm.
   notify_stopped_title: Your alarm stopped watching
-  notify_stopped_body: Tap to reopen LocReminder and re-arm it.
+  notify_stopped_body: Tap to reopen GeoAlarm and re-arm it.
   notify_location_off_title: "Location is off — your alarm can't ring"
   notify_location_off_body: Tap to turn location on.
 
@@ -85,14 +85,14 @@ alarm:
 # The F-Droid store listing. Not shown in the app at all.
 # ---------------------------------------------------------------------------
 store:
-  title: LocReminder
+  title: GeoAlarm
   shortDescription: Reminds you at the right place
   fullDescription: |
-    LocReminder is an alarm clock that goes off at a place instead of a time.
+    GeoAlarm is an alarm clock that goes off at a place instead of a time.
 
     You know roughly where you are going, but not exactly when you will get there. Traffic, delays and unfamiliar routes make that impossible to predict, so a normal alarm is no use. Instead you spend the whole journey glancing out of the window, unable to properly rest or focus.
 
-    Drop a pin on your destination, choose how close you want to get, and put your phone away. When you arrive, LocReminder rings a real alarm: a looping sound that plays even on silent, vibration, and a full-screen alert over your lock screen.
+    Drop a pin on your destination, choose how close you want to get, and put your phone away. When you arrive, GeoAlarm rings a real alarm: a looping sound that plays even on silent, vibration, and a full-screen alert over your lock screen.
 
     <b>What it is good for</b>
 
@@ -122,7 +122,7 @@ store:
 
     <b>Privacy</b>
 
-    LocReminder has no account, no analytics, no advertising and no server. Your saved destinations never leave your device. Maps and place search come from OpenStreetMap.
+    GeoAlarm has no account, no analytics, no advertising and no server. Your saved destinations never leave your device. Maps and place search come from OpenStreetMap.
 
     <b>Important: background restrictions</b>
 
@@ -131,7 +131,7 @@ store:
 # The app's own screens.
 # ---------------------------------------------------------------------------
 app:
-  appTitle: LocReminder
+  appTitle: GeoAlarm
   appTagline: Reminds you at the right place
 
   # Navigation drawer

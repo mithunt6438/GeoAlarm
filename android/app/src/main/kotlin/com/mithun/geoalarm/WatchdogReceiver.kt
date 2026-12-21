@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -101,7 +101,7 @@ class WatchdogReceiver : BroadcastReceiver() {
                 val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
                 handoffWakeLock = pm.newWakeLock(
                     PowerManager.PARTIAL_WAKE_LOCK,
-                    "locreminder:WatchdogHandoffWakeLock",
+                    "geoalarm:WatchdogHandoffWakeLock",
                 ).apply {
                     setReferenceCounted(false)
                     acquire(HANDOFF_WAKELOCK_MILLIS)

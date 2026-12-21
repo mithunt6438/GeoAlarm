@@ -252,7 +252,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       : () => _request(next, status),
               child: Text(
                 next == null
-                    ? 'Start using LocReminder'
+                    ? 'Start using GeoAlarm'
                     : _infoFor(next, status, device).action,
               ),
             ),
@@ -277,7 +277,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               ? 'Allow location'
               : 'Turn on location',
           details:
-              'LocReminder compares your GPS position with your destination '
+              'GeoAlarm compares your GPS position with your destination '
               'and rings when you arrive. Your location never leaves your '
               'phone: there is no account, server, or tracking.',
         );
@@ -321,7 +321,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           details:
               'With battery optimisation on, Android delays location work '
               'until you next open the app. In testing that meant the alarm '
-              'stayed silent for the whole journey. LocReminder only uses '
+              'stayed silent for the whole journey. GeoAlarm only uses '
               'GPS while an alarm is active.',
         );
     }
@@ -587,7 +587,7 @@ class _WelcomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'LocReminder',
+                    'GeoAlarm',
                     style: textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.5,
@@ -679,7 +679,7 @@ class _UnitPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final unitController = LocReminderApp.unitOf(context);
+    final unitController = GeoAlarmApp.unitOf(context);
 
     return Wrap(
       alignment: alignment,

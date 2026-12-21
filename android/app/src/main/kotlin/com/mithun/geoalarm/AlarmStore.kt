@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.content.Context
 import org.json.JSONArray
@@ -281,7 +281,7 @@ class AlarmStore(context: Context) {
 
         // Legacy name kept deliberately: renaming it would orphan the
         // alarms of anyone upgrading from an earlier version.
-        private const val PREFS_NAME = "locreminder_geofences"
+        private const val PREFS_NAME = "geoalarm_geofences"
         private const val KEY_ENTRIES = "entries"
     }
 }

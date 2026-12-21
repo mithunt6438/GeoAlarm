@@ -1,8 +1,8 @@
-LocReminder is an alarm clock that goes off at a place instead of a time.
+GeoAlarm is an alarm clock that goes off at a place instead of a time.
 
 You know roughly where you are going, but not exactly when you will get there. Traffic, delays and unfamiliar routes make that impossible to predict, so a normal alarm is no use. Instead you spend the whole journey glancing out of the window, unable to properly rest or focus.
 
-Drop a pin on your destination, choose how close you want to get, and put your phone away. When you arrive, LocReminder rings a real alarm: a looping sound that plays even on silent, vibration, and a full-screen alert over your lock screen.
+Drop a pin on your destination, choose how close you want to get, and put your phone away. When you arrive, GeoAlarm rings a real alarm: a looping sound that plays even on silent, vibration, and a full-screen alert over your lock screen.
 
 <b>What it is good for</b>
 
@@ -32,7 +32,7 @@ The alarm never needs the internet. GPS is a receive-only radio, and the arrival
 
 <b>Privacy</b>
 
-LocReminder has no account, no analytics, no advertising and no server. Your saved destinations never leave your device. Maps and place search come from OpenStreetMap.
+GeoAlarm has no account, no analytics, no advertising and no server. Your saved destinations never leave your device. Maps and place search come from OpenStreetMap.
 
 <b>Important: background restrictions</b>
 

@@ -1,6 +1,6 @@
 # Services and receivers are instantiated by the system by name, so they
 # must survive shrinking even though nothing in the app calls them directly.
--keep class com.zaifears.locreminder.** { *; }
+-keep class com.mithun.geoalarm.** { *; }
 
 # Flutter's own embedding classes must not be stripped — except the two
 # classes that exist solely to support Play Store "deferred components"

@@ -255,7 +255,7 @@ class OfflineMaps {
 
     final headers = {
       'User-Agent':
-          'LocReminder/${await AppVersion.plain()} (https://github.com/zaifears/locreminder)',
+          'GeoAlarm/${await AppVersion.plain()} (com.mithun.geoalarm)',
     };
 
     var saved = 0;

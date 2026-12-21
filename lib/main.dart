@@ -22,15 +22,15 @@ Future<void> main() async {
   final unitController = UnitController();
   await unitController.load();
   runApp(
-    LocReminderApp(
+    GeoAlarmApp(
       themeController: themeController,
       unitController: unitController,
     ),
   );
 }
 
-class LocReminderApp extends StatefulWidget {
-  const LocReminderApp({
+class GeoAlarmApp extends StatefulWidget {
+  const GeoAlarmApp({
     super.key,
     required this.themeController,
     this.unitController,
@@ -45,7 +45,7 @@ class LocReminderApp extends StatefulWidget {
   /// state-management dependency for a single setting.
   static ThemeController themeOf(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<_AppScope>();
-    assert(scope != null, 'No LocReminderApp found in context');
+    assert(scope != null, 'No GeoAlarmApp found in context');
     return scope!.themeController;
   }
 
@@ -56,12 +56,12 @@ class LocReminderApp extends StatefulWidget {
   }
 
   @override
-  State<LocReminderApp> createState() => _LocReminderAppState();
+  State<GeoAlarmApp> createState() => _GeoAlarmAppState();
 }
 
-class _LocReminderAppState extends State<LocReminderApp> {
+class _GeoAlarmAppState extends State<GeoAlarmApp> {
   late final UnitController _unitController =
-      widget.unitController ?? LocReminderApp._fallbackUnitController;
+      widget.unitController ?? GeoAlarmApp._fallbackUnitController;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +72,7 @@ class _LocReminderAppState extends State<LocReminderApp> {
         valueListenable: widget.themeController,
         builder: (context, mode, _) {
           return MaterialApp(
-            title: 'LocReminder',
+            title: 'GeoAlarm',
             debugShowCheckedModeBanner: false,
             // Follows the phone's language, falling back to English for one
             // nobody has contributed yet. Both come from locale/*.yaml; see
@@ -106,7 +106,7 @@ class _AppScope extends InheritedWidget {
       unitController != oldWidget.unitController;
 }
 
-/// Routes to onboarding until every permission LocReminder needs to work
+/// Routes to onboarding until every permission GeoAlarm needs to work
 /// reliably in the background has been granted, then to the map.
 class _StartupGate extends StatefulWidget {
   const _StartupGate();

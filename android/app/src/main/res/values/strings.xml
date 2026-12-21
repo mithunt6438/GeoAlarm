@@ -15,14 +15,14 @@
     <string name="channel_reminder_name">Location notifications</string>
     <string name="channel_reminder_description">Standard notifications when you arrive near a saved destination</string>
     <string name="channel_watch_name">Watching for destinations</string>
-    <string name="channel_watch_description">Shows while LocReminder is watching for your destination</string>
+    <string name="channel_watch_description">Shows while GeoAlarm is watching for your destination</string>
     <string name="reminder_notification_title">You\'re near %1$s</string>
     <string name="reminder_notification_body">You\'ve arrived at your destination.</string>
     <string name="reminder_left_notification_title">You left %1$s</string>
     <string name="reminder_left_notification_body">You\'ve left this area.</string>
     <string name="notify_arrived_body">Tap to open your alarm.</string>
     <string name="notify_stopped_title">Your alarm stopped watching</string>
-    <string name="notify_stopped_body">Tap to reopen LocReminder and re-arm it.</string>
+    <string name="notify_stopped_body">Tap to reopen GeoAlarm and re-arm it.</string>
     <string name="notify_location_off_title">Location is off — your alarm can\'t ring</string>
     <string name="notify_location_off_body">Tap to turn location on.</string>
     <string name="watch_title_active">Watching for your destination</string>

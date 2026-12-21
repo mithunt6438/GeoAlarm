@@ -903,7 +903,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
                 _buildAlertModeRow(context),
                 const SizedBox(height: 4),
                 ValueListenableBuilder<DistanceUnit>(
-                  valueListenable: LocReminderApp.unitOf(context),
+                  valueListenable: GeoAlarmApp.unitOf(context),
                   builder: (context, unit, _) {
                     final formattedRadius = formatRadiusWithUnit(_radius, unit);
                     return Column(

@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.app.Notification
 import android.app.PendingIntent
@@ -233,7 +233,7 @@ class AlarmForegroundService : Service() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "locreminder:AlarmWakeLock",
+            "geoalarm:AlarmWakeLock",
         ).apply { acquire(10 * 60 * 1000L) }
     }
 
@@ -499,10 +499,10 @@ class AlarmForegroundService : Service() {
 
     companion object {
         private const val TAG = "AlarmForegroundService"
-        const val ACTION_START = "com.zaifears.locreminder.action.START_ALARM"
-        const val ACTION_STOP = "com.zaifears.locreminder.action.STOP_ALARM"
+        const val ACTION_START = "com.mithun.geoalarm.action.START_ALARM"
+        const val ACTION_STOP = "com.mithun.geoalarm.action.STOP_ALARM"
         /** Broadcast so [AlarmActivity] and [LocationWatchService] know when a ring stops. */
-        const val ACTION_STOPPED = "com.zaifears.locreminder.action.ALARM_STOPPED"
+        const val ACTION_STOPPED = "com.mithun.geoalarm.action.ALARM_STOPPED"
         const val EXTRA_ALARM_ID = "extra_alarm_id"
         const val EXTRA_LABEL = "extra_label"
         const val EXTRA_IS_EXIT = "extra_is_exit"

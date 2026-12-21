@@ -1,4 +1,4 @@
-package com.zaifears.locreminder
+package com.mithun.geoalarm
 
 import android.app.AppOpsManager
 import android.app.NotificationManager
@@ -309,7 +309,7 @@ object OemHelper {
 
     /**
      * Opens the system settings screen for the Location Alarms notification
-     * channel (`locreminder_alarm_channel`), where users on MIUI/HyperOS,
+     * channel (`geoalarm_alarm_channel`), where users on MIUI/HyperOS,
      * Samsung One UI, ColorOS, etc. can enable "Lock screen notifications"
      * and "Floating / Banner notifications".
      */
