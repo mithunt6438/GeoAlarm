@@ -1,0 +1,3 @@
+- Expanded trigger radius slider up to 15 km with fine low-range steps, plus unlimited custom radius input.
+- Press Volume (Up/Down) or Power button to immediately stop a ringing alarm (enabled by default; toggle in Settings).
+- Fixed sound picker cancelling bug, stuck sound preview button, one-shot fallback alarm spam, watch service restart edge cases, and search clear race condition.

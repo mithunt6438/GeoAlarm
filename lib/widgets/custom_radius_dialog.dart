@@ -4,12 +4,48 @@ import 'package:flutter/services.dart';
 import '../services/unit_controller.dart';
 
 const double minAlarmRadiusMeters = 100.0;
-const double sliderMaxRadiusMeters = 3000.0;
-const double maxCustomRadiusMeters = 100000.0;
+const double sliderMaxRadiusMeters = 15000.0;
 
-/// Dialog for entering a custom trigger radius between 100 m and 100 km
-/// (or 330 ft and 62.14 mi), capped to at most 2 decimal places for km/mi
-/// and whole numbers for m/ft.
+/// Earth's half-circumference (~20,000 km) — no two points on Earth are farther
+/// apart, so this acts as an effectively unlimited ceiling while keeping map
+/// rendering and geodesic math finite.
+const double maxCustomRadiusMeters = 20000000.0;
+
+/// Piecewise slider stops from 100 m up to 15 km:
+/// - 100 m to 1 km in 100 m steps (fine control for walking / city stops)
+/// - 1.25 km to 3 km in 250 m steps
+/// - 3.5 km to 15 km in 500 m steps
+final List<double> radiusSliderStops = List<double>.unmodifiable(<double>[
+  for (var m = 100; m <= 1000; m += 100) m.toDouble(),
+  for (var m = 1250; m <= 3000; m += 250) m.toDouble(),
+  for (var m = 3500; m <= 15000; m += 500) m.toDouble(),
+]);
+
+/// Maps [meters] in `[minAlarmRadiusMeters, sliderMaxRadiusMeters]` onto the
+/// slider's `[0, radiusSliderStops.length - 1]` index space, interpolating
+/// linearly between adjacent stops so custom values inside the slider range stay
+/// accurately positioned until dragged.
+double radiusToSliderPosition(double meters) {
+  final clamped = meters.clamp(minAlarmRadiusMeters, sliderMaxRadiusMeters);
+  for (var i = 0; i < radiusSliderStops.length - 1; i++) {
+    final low = radiusSliderStops[i];
+    final high = radiusSliderStops[i + 1];
+    if (clamped <= high) {
+      return i + (clamped - low) / (high - low);
+    }
+  }
+  return (radiusSliderStops.length - 1).toDouble();
+}
+
+/// Converts a slider [position] back to the nearest discrete stop in metres.
+double sliderPositionToRadius(double position) {
+  final index = position.round().clamp(0, radiusSliderStops.length - 1);
+  return radiusSliderStops[index];
+}
+
+/// Dialog for entering any custom trigger radius of at least 100 m (330 ft /
+/// 0.07 mi) with no practical upper cap, up to 2 decimal places for km/mi and
+/// whole numbers for m/ft.
 Future<double?> showCustomRadiusDialog(
   BuildContext context, {
   required double currentMeters,
@@ -78,6 +114,13 @@ class _CustomRadiusDialogState extends State<_CustomRadiusDialog> {
     if (!_useLargeUnit) {
       return metres.round().toString();
     }
+    if (widget.unit == DistanceUnit.miles &&
+        metres <= minAlarmRadiusMeters + 0.5) {
+      // 100 m is ~0.062 mi, which rounds down to 0.06 mi (~96.6 m, below floor).
+      // Pre-fill 0.07 mi (~112.7 m) so switching ft -> mi never produces an
+      // unsubmittable value.
+      return '0.07';
+    }
     final value = widget.unit == DistanceUnit.miles
         ? metres / metresPerMile
         : metres / 1000;
@@ -118,13 +161,19 @@ class _CustomRadiusDialogState extends State<_CustomRadiusDialog> {
       setState(() => _errorText = 'Enter a valid number.');
       return;
     }
-    // Allow conversion tolerance at 330 ft (~100.58 m) and 62.14 mi (~100,004 m).
-    if (meters < minAlarmRadiusMeters - 1.0 ||
-        meters > maxCustomRadiusMeters + 15.0) {
-      final rangeHint = widget.unit == DistanceUnit.miles
-          ? 'Enter between 330 ft and 62.14 mi.'
-          : 'Enter between 100 m and 100 km.';
-      setState(() => _errorText = rangeHint);
+    // Allow conversion tolerance at 330 ft (~100.58 m).
+    if (meters < minAlarmRadiusMeters - 1.0) {
+      final minHint = widget.unit == DistanceUnit.miles
+          ? 'Must be at least 330 ft (0.07 mi).'
+          : 'Must be at least 100 m (0.1 km).';
+      setState(() => _errorText = minHint);
+      return;
+    }
+    if (meters > maxCustomRadiusMeters) {
+      final maxHint = widget.unit == DistanceUnit.miles
+          ? 'Maximum is 12,427 mi (half Earth\'s circumference).'
+          : 'Maximum is 20,000 km (half Earth\'s circumference).';
+      setState(() => _errorText = maxHint);
       return;
     }
     Navigator.of(context).pop(
@@ -136,10 +185,10 @@ class _CustomRadiusDialogState extends State<_CustomRadiusDialog> {
   Widget build(BuildContext context) {
     final unitSuffix = _useLargeUnit ? _largeUnitLabel : _smallUnitLabel;
     final helper = switch ((widget.unit, _useLargeUnit)) {
-      (DistanceUnit.miles, true) => '0.25 to 62.14 mi (up to 2 decimals)',
-      (DistanceUnit.miles, false) => '330 to 328080 ft (whole feet)',
-      (DistanceUnit.km, true) => '0.1 to 100 km (up to 2 decimals)',
-      (DistanceUnit.km, false) => '100 to 100000 m (whole metres)',
+      (DistanceUnit.miles, true) => 'Min 0.07 mi · any distance (up to 2 decimals)',
+      (DistanceUnit.miles, false) => 'Min 330 ft · any distance (whole feet)',
+      (DistanceUnit.km, true) => 'Min 0.1 km · any distance (up to 2 decimals)',
+      (DistanceUnit.km, false) => 'Min 100 m · any distance (whole metres)',
     };
 
     return AlertDialog(

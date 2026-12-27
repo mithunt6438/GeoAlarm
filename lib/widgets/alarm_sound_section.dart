@@ -17,17 +17,24 @@ class _AlarmSoundSectionState extends State<AlarmSoundSection> {
 
   String? _soundName;
   bool _vibrate = true;
+  bool _hardwareButtonsStop = true;
   bool _loading = true;
   bool _previewing = false;
 
   @override
   void initState() {
     super.initState();
+    _nativeBridge.setOnAlarmPreviewStopped(() {
+      if (mounted && _previewing) {
+        setState(() => _previewing = false);
+      }
+    });
     _load();
   }
 
   @override
   void dispose() {
+    _nativeBridge.setOnAlarmPreviewStopped(null);
     // Don't leave a preview playing after leaving the screen.
     if (_previewing) _nativeBridge.stopAlarmSoundPreview();
     super.dispose();
@@ -39,6 +46,7 @@ class _AlarmSoundSectionState extends State<AlarmSoundSection> {
     setState(() {
       _soundName = settings['name'] as String?;
       _vibrate = (settings['vibrate'] as bool?) ?? true;
+      _hardwareButtonsStop = (settings['hardwareButtonsStop'] as bool?) ?? true;
       _loading = false;
     });
   }
@@ -48,9 +56,14 @@ class _AlarmSoundSectionState extends State<AlarmSoundSection> {
     try {
       final picked = await picker();
       if (!mounted) return;
-      // A null result means cancelled, or "Default" chosen in the system
-      // picker — both leave us on the device's default alarm tone.
-      setState(() => _soundName = picked?['name'] as String?);
+      if (picked == null) {
+        // Null can mean either the user cancelled (keeping the existing custom
+        // sound) or chose "Default" in the system ringtone picker. Reload from
+        // native settings so the displayed name always matches reality.
+        await _load();
+      } else {
+        setState(() => _soundName = picked['name'] as String?);
+      }
     } on PlatformException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -71,9 +84,9 @@ class _AlarmSoundSectionState extends State<AlarmSoundSection> {
       await _stopPreview();
       return;
     }
-    await _nativeBridge.previewAlarmSound();
+    final started = await _nativeBridge.previewAlarmSound();
     if (!mounted) return;
-    setState(() => _previewing = true);
+    setState(() => _previewing = started);
   }
 
   Future<void> _stopPreview() async {
@@ -175,6 +188,20 @@ class _AlarmSoundSectionState extends State<AlarmSoundSection> {
             onChanged: (value) async {
               setState(() => _vibrate = value);
               await _nativeBridge.setAlarmVibration(value);
+            },
+          ),
+          const Divider(height: 1),
+          SwitchListTile(
+            secondary: CircleAvatar(
+              backgroundColor: scheme.surfaceContainerHighest,
+              child: Icon(Icons.volume_off_outlined, color: scheme.onSurfaceVariant),
+            ),
+            title: const Text('Volume & power buttons stop alarm'),
+            subtitle: const Text('Press Volume or Power to dismiss a ringing alarm'),
+            value: _hardwareButtonsStop,
+            onChanged: (value) async {
+              setState(() => _hardwareButtonsStop = value);
+              await _nativeBridge.setHardwareButtonsStop(value);
             },
           ),
           Padding(

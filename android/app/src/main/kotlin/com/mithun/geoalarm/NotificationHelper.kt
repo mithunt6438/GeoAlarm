@@ -186,6 +186,11 @@ object NotificationHelper {
         NotificationManagerCompatShim.notify(context, FALLBACK_NOTIFICATION_ID, notification)
     }
 
+    fun clearFallbackAlarmNotification(context: Context) {
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        manager.cancel(FALLBACK_NOTIFICATION_ID)
+    }
+
     /**
      * Tells the user that background tracking has stopped and could not be
      * restarted — almost always a vendor power manager. Silent failure here

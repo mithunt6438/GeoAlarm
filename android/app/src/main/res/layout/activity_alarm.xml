@@ -50,4 +50,15 @@
         android:textSize="18sp"
         android:textStyle="bold" />
 
+    <TextView
+        android:id="@+id/hardwareStopHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:alpha="0.72"
+        android:gravity="center"
+        android:text="@string/alarm_hardware_stop_hint"
+        android:textColor="@color/alarmTextPrimary"
+        android:textSize="14sp" />
+
 </LinearLayout>

@@ -215,6 +215,7 @@ class LocationWatchService : Service() {
         // alive either way; what the watchdog needs to know is whether fixes
         // are actually arriving, which isReceivingUpdates carries separately.
         isWatching = true
+        registerSystemStateReceiver()
         val wasAlreadyReceiving = isReceivingUpdates
         applyTodaysSchedule()
 
@@ -927,6 +928,9 @@ class LocationWatchService : Service() {
                     entry.label,
                     isExit = entry.isExitTrigger,
                 )
+                if (!entry.repeats) {
+                    AlarmStore(this).remove(entry.id)
+                }
             }
         }
 
@@ -997,6 +1001,7 @@ class LocationWatchService : Service() {
         nextWindowLeadDelayMillis = null
         watchStartedElapsed = 0
         pendingAutoEndZones.clear()
+        WatchdogReceiver.cancel(this)
         handler.removeCallbacks(starvationCheck)
         releaseRecoveryWakeLock()
         unregisterSystemStateReceiver()

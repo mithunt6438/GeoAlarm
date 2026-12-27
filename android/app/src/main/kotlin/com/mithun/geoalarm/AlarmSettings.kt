@@ -33,6 +33,8 @@ class AlarmSettings(private val context: Context) {
 
     fun vibrationEnabled(): Boolean = prefs.getBoolean(KEY_VIBRATE, true)
 
+    fun hardwareButtonsStopAlarm(): Boolean = prefs.getBoolean(KEY_HARDWARE_BUTTONS_STOP, true)
+
     fun useMiles(): Boolean = prefs.getBoolean(KEY_USE_MILES, false)
 
     fun setSound(uri: Uri?, name: String?) {
@@ -49,6 +51,10 @@ class AlarmSettings(private val context: Context) {
 
     fun setVibrationEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_VIBRATE, enabled).apply()
+    }
+
+    fun setHardwareButtonsStopAlarm(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_HARDWARE_BUTTONS_STOP, enabled).apply()
     }
 
     fun setUseMiles(miles: Boolean) {
@@ -86,6 +92,7 @@ class AlarmSettings(private val context: Context) {
         private const val KEY_SOUND_URI = "sound_uri"
         private const val KEY_SOUND_NAME = "sound_name"
         private const val KEY_VIBRATE = "vibrate"
+        private const val KEY_HARDWARE_BUTTONS_STOP = "hardware_buttons_stop"
         private const val KEY_USE_MILES = "use_miles"
 
         /** Best-effort human-readable name for a sound URI. */

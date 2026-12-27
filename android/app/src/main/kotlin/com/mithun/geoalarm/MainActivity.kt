@@ -21,6 +21,7 @@ class MainActivity : FlutterActivity() {
     /** Held across the sound-picker activity result, then completed. */
     private var pendingSoundResult: MethodChannel.Result? = null
     private var previewPlayer: android.media.MediaPlayer? = null
+    private var alarmChannel: MethodChannel? = null
 
     private companion object {
         const val REQUEST_PICK_RINGTONE = 8101
@@ -44,7 +45,9 @@ class MainActivity : FlutterActivity() {
         NotificationHelper.ensureReminderChannel(this)
         NotificationHelper.ensureWatchChannel(this)
 
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName).setMethodCallHandler { call, result ->
+        val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
+        alarmChannel = channel
+        channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "addAlarm" -> {
                     val id = call.argument<String>("id")
@@ -223,11 +226,14 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "stopLocationWatch" -> {
-                    startService(
-                        Intent(this, LocationWatchService::class.java).apply {
+                    WatchdogReceiver.cancel(this)
+                    if (LocationWatchService.isWatching) {
+                        val stopIntent = Intent(this, LocationWatchService::class.java).apply {
                             action = LocationWatchService.ACTION_STOP
-                        },
-                    )
+                        }
+                        runCatching { startService(stopIntent) }
+                            .onFailure { runCatching { stopService(Intent(this, LocationWatchService::class.java)) } }
+                    }
                     result.success(true)
                 }
                 "isLocationWatchRunning" -> result.success(LocationWatchService.isWatching)
@@ -284,6 +290,7 @@ class MainActivity : FlutterActivity() {
                             "uri" to settings.soundUri()?.toString(),
                             "name" to settings.soundName(),
                             "vibrate" to settings.vibrationEnabled(),
+                            "hardwareButtonsStop" to settings.hardwareButtonsStopAlarm(),
                         ),
                     )
                 }
@@ -297,9 +304,12 @@ class MainActivity : FlutterActivity() {
                     AlarmSettings(this).setVibrationEnabled(call.argument<Boolean>("enabled") ?: true)
                     result.success(true)
                 }
-                "previewAlarmSound" -> {
-                    playPreview()
+                "setHardwareButtonsStop" -> {
+                    AlarmSettings(this).setHardwareButtonsStopAlarm(call.argument<Boolean>("enabled") ?: true)
                     result.success(true)
+                }
+                "previewAlarmSound" -> {
+                    result.success(playPreview())
                 }
                 "stopAlarmSoundPreview" -> {
                     stopPreview()
@@ -320,11 +330,14 @@ class MainActivity : FlutterActivity() {
                 }
                 "isAlarmRinging" -> result.success(AlarmForegroundService.isRinging)
                 "stopAlarm" -> {
-                    startService(
-                        Intent(this, AlarmForegroundService::class.java).apply {
+                    if (AlarmForegroundService.isRinging) {
+                        val stopIntent = Intent(this, AlarmForegroundService::class.java).apply {
                             action = AlarmForegroundService.ACTION_STOP
-                        },
-                    )
+                        }
+                        runCatching { startService(stopIntent) }
+                            .onFailure { runCatching { stopService(Intent(this, AlarmForegroundService::class.java)) } }
+                    }
+                    NotificationHelper.clearFallbackAlarmNotification(this)
                     result.success(null)
                 }
                 else -> result.notImplemented()
@@ -423,10 +436,10 @@ class MainActivity : FlutterActivity() {
         pending.success(mapOf("uri" to uri.toString(), "name" to name))
     }
 
-    private fun playPreview() {
-        stopPreview()
-        val uri = AlarmSettings(this).resolvePlayableUri() ?: return
-        try {
+    private fun playPreview(): Boolean {
+        stopPreview(notifyFlutter = false)
+        val uri = AlarmSettings(this).resolvePlayableUri() ?: return false
+        return try {
             previewPlayer = android.media.MediaPlayer().apply {
                 setAudioAttributes(
                     android.media.AudioAttributes.Builder()
@@ -436,16 +449,20 @@ class MainActivity : FlutterActivity() {
                 )
                 setDataSource(this@MainActivity, uri)
                 isLooping = false
-                setOnCompletionListener { stopPreview() }
+                setOnCompletionListener { stopPreview(notifyFlutter = true) }
                 prepare()
                 start()
             }
+            true
         } catch (e: Exception) {
             android.util.Log.e("MainActivity", "Could not preview alarm sound", e)
+            stopPreview(notifyFlutter = false)
+            false
         }
     }
 
-    private fun stopPreview() {
+    private fun stopPreview(notifyFlutter: Boolean = false) {
+        val hadPlayer = previewPlayer != null
         try {
             previewPlayer?.apply {
                 if (isPlaying) stop()
@@ -455,11 +472,16 @@ class MainActivity : FlutterActivity() {
             android.util.Log.d("MainActivity", "Preview player already released", e)
         }
         previewPlayer = null
+        if (notifyFlutter && hadPlayer) {
+            runOnUiThread {
+                runCatching { alarmChannel?.invokeMethod("onAlarmPreviewStopped", null) }
+            }
+        }
     }
 
     override fun onStop() {
         // Never let a preview keep playing once the screen is gone.
-        stopPreview()
+        stopPreview(notifyFlutter = true)
         super.onStop()
     }
 

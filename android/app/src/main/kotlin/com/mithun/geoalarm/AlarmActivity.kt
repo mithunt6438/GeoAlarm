@@ -7,6 +7,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
@@ -39,20 +41,16 @@ class AlarmActivity : Activity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
-            ) { /* no-op: alarm must be dismissed via Stop button */ }
+            ) { /* no-op: alarm must be dismissed via Stop button or hardware keys */ }
         }
 
         setContentView(R.layout.activity_alarm)
 
         showLabelFrom(intent)
+        updateHardwareStopHint()
 
         findViewById<Button>(R.id.stopButton).setOnClickListener {
-            startService(
-                Intent(this, AlarmForegroundService::class.java).apply {
-                    action = AlarmForegroundService.ACTION_STOP
-                },
-            )
-            finish()
+            stopAlarmAndFinish()
         }
 
         ContextCompat.registerReceiver(
@@ -74,6 +72,46 @@ class AlarmActivity : Activity() {
             setIntent(it)
             showLabelFrom(it)
         }
+        updateHardwareStopHint()
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (AlarmSettings(this).hardwareButtonsStopAlarm()) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_VOLUME_UP,
+                KeyEvent.KEYCODE_VOLUME_DOWN,
+                KeyEvent.KEYCODE_VOLUME_MUTE,
+                KeyEvent.KEYCODE_POWER,
+                -> {
+                    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                        stopAlarmAndFinish()
+                    }
+                    // Consume both down and up so the volume slider isn't changed
+                    // or shown after dismissing the alarm.
+                    return true
+                }
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    private fun stopAlarmAndFinish() {
+        runCatching {
+            if (AlarmForegroundService.isRinging) {
+                startService(
+                    Intent(this, AlarmForegroundService::class.java).apply {
+                        action = AlarmForegroundService.ACTION_STOP
+                    },
+                )
+            }
+        }
+        NotificationHelper.clearFallbackAlarmNotification(this)
+        finish()
+    }
+
+    private fun updateHardwareStopHint() {
+        findViewById<View>(R.id.hardwareStopHint)?.visibility =
+            if (AlarmSettings(this).hardwareButtonsStopAlarm()) View.VISIBLE else View.GONE
     }
 
     override fun onDestroy() {
@@ -113,8 +151,9 @@ class AlarmActivity : Activity() {
         )
     }
 
-    // The alarm must be dismissed deliberately via the Stop button, not by
-    // swiping/back-pressing away — same behavior as stock alarm clock apps.
+    // The alarm must be dismissed deliberately via the Stop button or hardware
+    // buttons, not by swiping/back-pressing away — same behavior as stock alarm
+    // clock apps.
     @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
     override fun onBackPressed() {
         // No-op.

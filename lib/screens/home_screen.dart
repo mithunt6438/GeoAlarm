@@ -95,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _reconcileTriggeredAlarms();
+      _reconcileTriggeredAlarms().then((_) => _ensureWatchRunningIfArmed());
       _refreshRingingState();
       _refreshPermissions();
       _locateUser();
@@ -147,10 +147,25 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       await _reconcileTriggeredAlarms();
       await _refreshRingingState();
       await _refreshPermissions();
+      await _ensureWatchRunningIfArmed();
       await _locateUser();
       _updateTracking();
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  /// Re-starts the native watch service if alarms are armed and location
+  /// permission is granted, healing any service killed by an OEM task manager.
+  Future<void> _ensureWatchRunningIfArmed() async {
+    if (!_alarms.any((a) => a.isActive)) return;
+    if (_permissions?.foregroundLocationGranted != true) return;
+    try {
+      if (!await _nativeBridge.isLocationWatchRunning()) {
+        await _nativeBridge.startLocationWatch();
+      }
+    } catch (_) {
+      // Non-fatal; permission warning banner already guides the user if needed.
     }
   }
 

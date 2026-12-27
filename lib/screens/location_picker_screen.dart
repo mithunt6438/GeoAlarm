@@ -569,9 +569,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
                     mapController: _mapController,
                     options: MapOptions(
                       initialCenter: _center,
-                      initialZoom: widget.editingAlarm != null
-                          ? zoomForRadius(widget.editingAlarm!.radiusMeters)
-                          : 15,
+                      initialZoom: zoomForRadius(_radius),
                       // See [mapMinZoom]: unbounded zoom is what lets a fast
                       // pinch put a non-finite value into the camera.
                       minZoom: mapMinZoom,
@@ -730,10 +728,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
                   icon: const Icon(Icons.close),
                   onPressed: () {
                     _searchController.clear();
-                    setState(() {
-                      _results = const [];
-                      _showResults = false;
-                    });
+                    _onSearchChanged('');
                   },
                 )
               else
@@ -934,40 +929,47 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
                               label: 'Custom radius, currently $formattedRadius',
                               excludeSemantics: true,
                               child: Tooltip(
-                                message: 'Tap to enter a custom radius',
-                                child: InkWell(
+                                message: 'Tap to enter any custom radius',
+                                child: Material(
+                                  color: scheme.primaryContainer.withValues(alpha: 0.65),
                                   borderRadius: BorderRadius.circular(12),
-                                  onTap: () => _pickCustomRadius(unit),
-                                  child: ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                      minWidth: 48,
-                                      minHeight: 48,
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Text(
-                                            formattedRadius,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w600,
-                                                  color: scheme.primary,
-                                                  fontFeatures: const [
-                                                    FontFeature.tabularFigures(),
-                                                  ],
-                                                ),
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Icon(
-                                            Icons.edit_outlined,
-                                            size: 16,
-                                            color: scheme.primary,
-                                          ),
-                                        ],
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(12),
+                                    onTap: () => _pickCustomRadius(unit),
+                                    child: ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        minWidth: 48,
+                                        minHeight: 40,
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 6,
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              formattedRadius,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w600,
+                                                    color: scheme.onPrimaryContainer,
+                                                    fontFeatures: const [
+                                                      FontFeature.tabularFigures(),
+                                                    ],
+                                                  ),
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Icon(
+                                              Icons.edit_outlined,
+                                              size: 16,
+                                              color: scheme.onPrimaryContainer,
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -1005,14 +1007,20 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
                           )
                         else
                           Slider(
-                            value: _radius.clamp(
-                              minAlarmRadiusMeters,
-                              sliderMaxRadiusMeters,
+                            value: radiusToSliderPosition(_radius),
+                            min: 0,
+                            max: (radiusSliderStops.length - 1).toDouble(),
+                            divisions: radiusSliderStops.length - 1,
+                            onChanged: (pos) => setState(
+                              () => _radius = sliderPositionToRadius(pos),
                             ),
-                            min: minAlarmRadiusMeters,
-                            max: sliderMaxRadiusMeters,
-                            divisions: 29,
-                            onChanged: (value) => setState(() => _radius = value),
+                            onChangeEnd: (pos) {
+                              final next = sliderPositionToRadius(pos);
+                              final targetZoom = zoomForRadius(next);
+                              if (targetZoom < _mapController.camera.zoom - 0.5) {
+                                _mapController.move(_center, targetZoom);
+                              }
+                            },
                           ),
                         _buildSpeedNote(context, unit),
                       ],

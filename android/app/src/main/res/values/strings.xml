@@ -5,6 +5,7 @@
     <string name="alarm_arrived_message">You\'re near\n%1$s</string>
     <string name="alarm_left_message">You left\n%1$s</string>
     <string name="alarm_stop_button">Stop alarm</string>
+    <string name="alarm_hardware_stop_hint">Press Volume or Power button to stop</string>
     <string name="alarm_default_destination">your destination</string>
     <string name="alarm_label_joiner"> and </string>
     <string name="alarm_notification_title">You\'re near %1$s</string>

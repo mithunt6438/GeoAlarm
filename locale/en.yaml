@@ -32,6 +32,7 @@ alarm:
   alarm_arrived_message: "You're near\n{place}"
   alarm_left_message: "You left\n{place}"
   alarm_stop_button: Stop alarm
+  alarm_hardware_stop_hint: Press Volume or Power button to stop
   alarm_default_destination: your destination
 
   # Joins two stops when you arrive at both while the alarm is still ringing,
@@ -110,7 +111,7 @@ store:
     📝 Give each alarm a task in your own words — "Buy medicine" — or let it take the name of the place
     🔁 Repeat an alarm every day, or on the weekdays you choose, for a commute or a standing errand
     📋 Multiple alarms, each with its own trigger radius, and live distance to each
-    📏 Adjustable radius from 100 m to 100 km (or 330 ft to 62 mi in Miles mode), so you get as much warning as you need
+    📏 Adjustable radius from 100 m up to 15 km on the slider, or any custom distance with no upper limit, so you get as much warning as you need
     🌗 Light and dark themes
     📶 Works with no signal: the alarm runs on GPS alone and never needs a connection, and the map is kept on your phone so it still draws in a dead spot
     🔋 Battery-aware: checks rarely when you are far away, more often as you approach, and not at all on days none of your alarms are set for

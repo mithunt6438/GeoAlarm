@@ -131,7 +131,7 @@ class NativeBridge {
 
   // -------------------------------------------------------------- alarm sound
 
-  /// Returns `{uri, name, vibrate}`. A null `uri` means the system default.
+  /// Returns `{uri, name, vibrate, hardwareButtonsStop}`. A null `uri` means the system default.
   Future<Map<Object?, Object?>> getAlarmSound() async {
     final result = await _channel.invokeMethod<Map<Object?, Object?>>('getAlarmSound');
     return result ?? const {};
@@ -156,12 +156,31 @@ class NativeBridge {
     return _channel.invokeMethod<void>('setAlarmVibration', {'enabled': enabled});
   }
 
-  Future<void> previewAlarmSound() {
-    return _channel.invokeMethod<void>('previewAlarmSound');
+  Future<void> setHardwareButtonsStop(bool enabled) {
+    return _channel.invokeMethod<void>('setHardwareButtonsStop', {'enabled': enabled});
+  }
+
+  Future<bool> previewAlarmSound() async {
+    final started = await _channel.invokeMethod<bool>('previewAlarmSound');
+    return started ?? false;
   }
 
   Future<void> stopAlarmSoundPreview() {
     return _channel.invokeMethod<void>('stopAlarmSoundPreview');
+  }
+
+  /// Registers a callback invoked by native Android when the alarm sound
+  /// preview finishes naturally or is stopped on activity pause.
+  void setOnAlarmPreviewStopped(VoidCallback? callback) {
+    if (callback == null) {
+      _channel.setMethodCallHandler(null);
+      return;
+    }
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'onAlarmPreviewStopped') {
+        callback();
+      }
+    });
   }
 
   // ----------------------------------------------------------- location

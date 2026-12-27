@@ -3,8 +3,10 @@ package com.mithun.geoalarm
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -16,6 +18,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -23,6 +26,7 @@ import android.os.VibratorManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 
 
 /**
@@ -47,6 +51,39 @@ class AlarmForegroundService : Service() {
     }
     private val handler = Handler(Looper.getMainLooper())
     private var autoStopRunnable: Runnable? = null
+    private var ringStartedAtElapsed: Long = 0L
+    private var hardwareButtonReceiverRegistered = false
+
+    private val hardwareButtonReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (!isRinging) return
+            if (!AlarmSettings(this@AlarmForegroundService).hardwareButtonsStopAlarm()) return
+            if (SystemClock.elapsedRealtime() - ringStartedAtElapsed < HARDWARE_STOP_GRACE_MILLIS) {
+                return
+            }
+
+            when (intent?.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    Log.i(TAG, "Power button / screen-off detected; stopping alarm")
+                    stopAlarm()
+                }
+                ACTION_VOLUME_CHANGED -> {
+                    val stream = intent.getIntExtra(EXTRA_VOLUME_STREAM_TYPE, -1)
+                    val newVolume = intent.getIntExtra(EXTRA_VOLUME_STREAM_VALUE, -1)
+                    val prevVolume = intent.getIntExtra(EXTRA_PREV_VOLUME_STREAM_VALUE, -1)
+                    val isUserStream = stream == -1 ||
+                        stream == AudioManager.STREAM_ALARM ||
+                        stream == AudioManager.STREAM_RING ||
+                        stream == AudioManager.STREAM_MUSIC ||
+                        stream == AudioManager.STREAM_SYSTEM
+                    if (isUserStream && (newVolume == -1 || prevVolume == -1 || newVolume != prevVolume)) {
+                        Log.i(TAG, "Volume button change detected (stream=$stream); stopping alarm")
+                        stopAlarm()
+                    }
+                }
+            }
+        }
+    }
 
     /** Every destination this ring covers, in arrival order. */
     private val ringingLabels = mutableListOf<String>()
@@ -102,6 +139,7 @@ class AlarmForegroundService : Service() {
         }
 
         isRinging = true
+        ringStartedAtElapsed = SystemClock.elapsedRealtime()
         currentRingIsExit = isExit
         ringingLabels.clear()
         ringingAlarmIds.clear()
@@ -119,6 +157,7 @@ class AlarmForegroundService : Service() {
             stopSelf()
             return
         }
+        registerHardwareButtonReceiver()
         acquireWakeLock()
         // AlarmActivity is opened by the notification's full-screen
         // PendingIntent. Direct background activity launches are restricted
@@ -131,6 +170,31 @@ class AlarmForegroundService : Service() {
         startVibration()
         scheduleAutoStop()
         consumeAlarm(alarmId)
+    }
+
+    private fun registerHardwareButtonReceiver() {
+        if (hardwareButtonReceiverRegistered) return
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(ACTION_VOLUME_CHANGED)
+        }
+        try {
+            ContextCompat.registerReceiver(
+                this,
+                hardwareButtonReceiver,
+                filter,
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+            hardwareButtonReceiverRegistered = true
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not register hardware button receiver", e)
+        }
+    }
+
+    private fun unregisterHardwareButtonReceiver() {
+        if (!hardwareButtonReceiverRegistered) return
+        hardwareButtonReceiverRegistered = false
+        runCatching { unregisterReceiver(hardwareButtonReceiver) }
     }
 
     /** What the notification calls this ring, once it may cover more than one stop. */
@@ -169,6 +233,7 @@ class AlarmForegroundService : Service() {
     }
 
     private fun stopAlarm() {
+        unregisterHardwareButtonReceiver()
         autoStopRunnable?.let { handler.removeCallbacks(it) }
         autoStopRunnable = null
 
@@ -193,6 +258,7 @@ class AlarmForegroundService : Service() {
         currentRingIsExit = false
         ringingLabels.clear()
         ringingAlarmIds.clear()
+        NotificationHelper.clearFallbackAlarmNotification(this)
         sendBroadcast(Intent(ACTION_STOPPED).setPackage(packageName))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE)
@@ -204,6 +270,7 @@ class AlarmForegroundService : Service() {
     }
 
     override fun onDestroy() {
+        unregisterHardwareButtonReceiver()
         if (isRinging) stopAlarm()
         super.onDestroy()
     }
@@ -425,7 +492,7 @@ class AlarmForegroundService : Service() {
                 }
                 val pending = PendingIntent.getActivity(
                     this,
-                    alarmId.hashCode(),
+                    alarmId.hashCode() * 31 + 1,
                     activityIntent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 )
@@ -437,7 +504,7 @@ class AlarmForegroundService : Service() {
                 // foreground services.
                 val pending = PendingIntent.getActivity(
                     this,
-                    alarmId.hashCode(),
+                    alarmId.hashCode() * 31 + 1,
                     activityIntent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 )
@@ -459,9 +526,9 @@ class AlarmForegroundService : Service() {
         }
         val fullScreenPendingIntent = PendingIntent.getActivity(
             this,
-            alarmId.hashCode(),
+            alarmId.hashCode() * 31 + 2,
             fullScreenIntent,
-            PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
         val stopIntent = Intent(this, AlarmForegroundService::class.java).apply { action = ACTION_STOP }
@@ -503,6 +570,11 @@ class AlarmForegroundService : Service() {
         const val ACTION_STOP = "com.mithun.geoalarm.action.STOP_ALARM"
         /** Broadcast so [AlarmActivity] and [LocationWatchService] know when a ring stops. */
         const val ACTION_STOPPED = "com.mithun.geoalarm.action.ALARM_STOPPED"
+        private const val ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+        private const val EXTRA_VOLUME_STREAM_TYPE = "android.media.EXTRA_VOLUME_STREAM_TYPE"
+        private const val EXTRA_VOLUME_STREAM_VALUE = "android.media.EXTRA_VOLUME_STREAM_VALUE"
+        private const val EXTRA_PREV_VOLUME_STREAM_VALUE = "android.media.EXTRA_PREV_VOLUME_STREAM_VALUE"
+        private const val HARDWARE_STOP_GRACE_MILLIS = 500L
         const val EXTRA_ALARM_ID = "extra_alarm_id"
         const val EXTRA_LABEL = "extra_label"
         const val EXTRA_IS_EXIT = "extra_is_exit"
