@@ -1,12 +1,12 @@
 # Privacy Policy
 
-**LocReminder** · last updated 9 September 2026
+**GeoAlarm** (`com.mithun.geoalarm`) · last updated 27 December 2026
 
 ## The short version
 
-LocReminder has no account system, no analytics, no advertising and no
-server of its own. Your destinations and your location never leave your
-phone, because there is nowhere for them to go.
+GeoAlarm has no account system, no analytics, no advertising, and no
+server of its own. Your saved destinations and your GPS location never leave
+your phone, because there is nowhere for them to go.
 
 ## What the app stores
 
@@ -15,90 +15,89 @@ storage, and is deleted when you uninstall the app:
 
 | Data | Why | Where |
 |---|---|---|
-| Saved destinations (name, coordinates, radius) | To know when to wake you | Device only |
-| Your alarm sound choice | To play the sound you picked | Device only |
-| Theme preference | To remember light/dark | Device only |
+| Saved destinations (label, coordinates, radius, schedule) | To know when to wake you | Device only |
+| Alarm sound, vibration, and hardware-button stop preferences | To ring and stop the way you chose | Device only |
+| Distance unit (km / miles), map style, and theme preference | To remember your display settings | Device only |
+| Cached map tiles (up to 30 days) | So maps still render offline | Device only |
 
 ## Location
 
-LocReminder uses your location **solely** to work out how far you are from
-a destination you have saved, and to ring an alarm when you arrive.
+GeoAlarm uses your location **solely** to measure how far you are from a
+destination you saved, and to ring an alarm when you arrive or leave.
 
 - Your location is processed on your device and is **never transmitted**
   anywhere.
-- It is **not stored** — each position is compared against your saved
-  destinations and then discarded.
-- Background location access is required because the alarm's entire purpose
-  is to work while the app is closed and your screen is off.
-- Location access stops entirely when you have no active alarms.
+- It is **not stored** — each GPS fix is compared against your saved
+  destinations and discarded.
+- Background location access is required so the alarm works while the app is
+  closed and your screen is off.
+- Location access stops completely when you have no active alarms.
 
 ## Network connections
 
-**The alarm makes none.** Working out that you have arrived uses GPS, which
-is a receive-only radio, and the comparison happens on your phone. It rings
-with no connection at all.
+**The alarm makes none.** Detecting arrival uses GPS/GNSS, which is a
+receive-only radio, and distance checks happen locally on your phone. It rings
+with no internet connection or SIM card at all.
 
-Two parts of the app do use the network, and only while you are using them.
-Both are free OpenStreetMap-based services run by other people:
+Two optional UI features use the network while you are actively viewing the map
+or searching by name:
 
-**OpenStreetMap Foundation** (`tile.openstreetmap.org`,
-`nominatim.openstreetmap.org`) — map images, converting a coordinate you
-have picked into an address, and place search when Photon is unavailable or
-finds nothing. See the
-[OpenStreetMap privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
+1. **Map tiles** — Depending on the map style you pick in the layer switcher:
+   - **Google Maps / Satellite (Hybrid) / Satellite** (`mt1.google.com`) —
+     default raster map and satellite tiles.
+   - **OpenStreetMap & community styles** (`tile.openstreetmap.org`,
+     `tile-a.openstreetmap.fr`, `tile.opentopomap.org`,
+     `a.tile-cyclosm.openstreetmap.fr`) — optional open-source map styles you
+     can switch to anytime.
+2. **Place search & reverse geocoding**:
+   - **Photon** (`photon.komoot.io`) — autocomplete place search as you type.
+     Photon is free software (Apache 2.0) hosted by Komoot.
+   - **OpenStreetMap Nominatim** (`nominatim.openstreetmap.org`) — converting a
+     picked map point into a street address, and fallback place search.
 
-**Photon** (`photon.komoot.io`) — place search as you type. Photon is free
-software (Apache 2.0) and its public instance is provided by Komoot. See the
-[Photon project](https://github.com/komoot/photon).
+As with any map app, tile and search requests reveal your IP address to the
+tile/geocoding provider along with the map region you are viewing or the query
+you typed. When searching by name, the app sends the approximate centre of the
+visible map as a ranking hint so nearby places appear first.
 
-As with any map application, these requests necessarily reveal your IP
-address to whoever runs the service, along with the map area you are looking
-at or the words you typed. When you search, the app also sends the
-approximate centre of the map you are looking at, so that nearby places rank
-above distant ones with similar names.
+What is **never** sent anywhere:
 
-Be clear about what that last part means: the map opens centred on you, so
-if you search without panning first, the coordinate sent as the search bias
-is roughly where you are. It is sent as a hint for ranking, not stored, and
-it moves wherever you move the map.
+- Your saved alarms or labels
+- Your live GPS track or background location fixes
+- Anything at all when you paste coordinates or a Google Maps link directly
+  into the search bar
 
-What is **not** sent, to either of them or anywhere else:
+Map tiles are requested only for areas you view (and optionally prefetched once
+around a new alarm, which you can disable in **Settings → Offline maps**) and
+kept locally for 30 days.
 
-- your saved destinations
-- your GPS position itself, at any point, to anybody
-- anything at all once a search is over
-
-Map images are only requested for areas you actually look at, and are then
-kept on your phone for a month so the same ones are not fetched again. A
-search is only sent while you are typing one. Typing coordinates directly
-sends nothing at all.
-
-There is no LocReminder server, and no other network connection is made.
+There is no GeoAlarm server, and no other network connection is made.
 
 ## Permissions and why each is needed
 
 | Permission | Purpose |
 |---|---|
 | `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` | Measure distance to your destination |
-| `ACCESS_BACKGROUND_LOCATION` | Let the alarm work while the app is closed |
-| `FOREGROUND_SERVICE` + `_LOCATION` + `_MEDIA_PLAYBACK` | Keep watching, and play the alarm, without being killed |
-| `POST_NOTIFICATIONS` | Show the alarm and the "watching" status |
-| `USE_FULL_SCREEN_INTENT` | Show the alarm over your lock screen |
-| `WAKE_LOCK` | Stay awake long enough to ring |
-| `VIBRATE` | Vibrate with the alarm |
-| `RECEIVE_BOOT_COMPLETED` | Restore your alarms after a restart |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Ask to be exempt so alarms are not delayed |
-| `INTERNET` | Download map tiles and search for places |
+| `ACCESS_BACKGROUND_LOCATION` | Let the alarm work while the app is closed and screen is off |
+| `FOREGROUND_SERVICE` + `_LOCATION` + `_MEDIA_PLAYBACK` | Keep watching and play looping alarm audio without being killed |
+| `POST_NOTIFICATIONS` | Show the alarm and ongoing "watching" status notification |
+| `USE_FULL_SCREEN_INTENT` | Show the alarm screen over your lock screen |
+| `WAKE_LOCK` | Wake the device reliably when an alarm rings |
+| `VIBRATE` | Vibrate alongside the alarm |
+| `RECEIVE_BOOT_COMPLETED` | Restore armed alarms after a phone reboot |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Prevent Android Doze from delaying alarms |
+| `INTERNET` | Download map tiles and search places by name |
 
 ## Children
 
-LocReminder collects no personal data from anyone, including children.
+GeoAlarm collects no personal data from anyone, including children.
 
 ## Changes
 
-Any change to this policy will appear in this file, which is public in the
-project's Git history.
+Any change to this policy will appear in this file in the repository's public
+Git history.
 
 ## Contact
 
-Shahoriar Hossain — <hello@shahoriar.bd> — <https://shahoriar.bd/>
+Questions or privacy concerns? Open an issue at
+<https://github.com/mithunt6438/GeoAlarm/issues>.

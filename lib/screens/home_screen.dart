@@ -479,8 +479,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// the same ID, which is indistinguishable from a delete + create to the
   /// watch service. Keeping the ID preserves the alarm's position in the
   /// list and its creation timestamp.
-  ///
-  /// Suggested by @kiinami — https://github.com/zaifears/locreminder/issues/10
   Future<void> _editAlarm(LocationAlarm alarm) async {
     final picked = await Navigator.of(context).push<PickedLocation>(
       MaterialPageRoute(
