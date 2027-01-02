@@ -797,12 +797,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 MarkerLayer(markers: _markers),
               ],
             ),
-            // Sits just above the collapsed alarm sheet so the required OSM
-            // credit stays visible.
-            Positioned(
-              left: 8,
-              bottom: MediaQuery.of(context).size.height * 0.13 + 6,
-              child: MapAttribution(style: _mapStyle),
+            // Rides just above the alarm sheet so map attribution stays visible.
+            ValueListenableBuilder<double>(
+              valueListenable: _sheetExtent,
+              builder: (context, extent, _) {
+                final clamped = extent.clamp(_sheetCollapsed, _sheetExpanded);
+                return Positioned(
+                  left: 8,
+                  bottom: MediaQuery.of(context).size.height * clamped + 6,
+                  child: MapAttribution(style: _mapStyle),
+                );
+              },
             ),
             Positioned(
               top: 0,

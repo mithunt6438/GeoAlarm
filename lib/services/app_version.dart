@@ -13,10 +13,14 @@ class AppVersion {
     final cached = _cached;
     if (cached != null) return cached;
 
-    final info = await PackageInfo.fromPlatform();
-    final value = '${info.version} (build ${info.buildNumber})';
-    _cached = value;
-    return value;
+    try {
+      final info = await PackageInfo.fromPlatform();
+      final value = '${info.version} (build ${info.buildNumber})';
+      _cached = value;
+      return value;
+    } catch (_) {
+      return 'unknown';
+    }
   }
 
   /// Just the version name, e.g. `1.6.4`, for places that need it inside a

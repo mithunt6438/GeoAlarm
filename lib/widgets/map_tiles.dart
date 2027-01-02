@@ -173,6 +173,7 @@ Widget buildTileLayer(BuildContext context, {MapStyle style = MapStyle.googleSta
   final isDark = Theme.of(context).brightness == Brightness.dark;
 
   final layer = TileLayer(
+    key: ValueKey(style.id),
     urlTemplate: style.urlTemplate,
     userAgentPackageName: _userAgentPackageName,
     tileProvider: _tileProvider,

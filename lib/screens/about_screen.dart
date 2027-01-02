@@ -76,10 +76,12 @@ class _AboutScreenState extends State<AboutScreen> {
                 'missing your stop, or be reminded of an errand the moment '
                 'you are near enough to run it.\n\n'
                 'It keeps watching in the background, so the alarm still fires '
-                'when the app is closed, and uses OpenStreetMap for maps, so '
-                'it needs no API keys or accounts.\n\n'
-                'Free software with no Google services, no ads and no '
-                'tracking. Your locations stay on your phone.',
+                'when the app is closed. Supports Google Maps, Satellite, and '
+                'OpenStreetMap map layers, with place search powered by '
+                'OpenStreetMap (Photon/Nominatim) — no API keys or accounts '
+                'required.\n\n'
+                'No ads, no analytics, and no tracking SDKs. Your saved '
+                'locations stay on your phone.',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5),
               ),
             ),

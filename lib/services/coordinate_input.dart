@@ -32,12 +32,14 @@ LatLng? parseCoordinates(String input) {
       text = text.substring(4).split(';').first;
     }
 
-    // Google Maps URLs containing @lat,lng or q=/ll=/center=lat,lng.
+    // Google Maps URLs containing @lat,lng or q=/query=/ll=/center=/destination=lat,lng
+    // (including percent-encoded commas such as %2C).
     final lower = text.toLowerCase();
     if (lower.contains('google.com/maps') || lower.contains('maps.google.')) {
+      final decoded = text.replaceAll(RegExp(r'%2[cC]'), ',');
       final match = RegExp(
-        r'(?:@|[?&](?:q|ll|center)=)(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)',
-      ).firstMatch(text);
+        r'(?:@|[?&](?:q|query|ll|center|destination)=)(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)',
+      ).firstMatch(decoded);
       if (match != null) {
         final lat = double.tryParse(match.group(1)!);
         final lng = double.tryParse(match.group(2)!);

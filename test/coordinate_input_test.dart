@@ -61,6 +61,16 @@ void main() {
         -33.8688,
         151.2093,
       );
+      expectPoint(
+        'https://www.google.com/maps/search/?api=1&query=12.9716%2C77.5946',
+        12.9716,
+        77.5946,
+      );
+      expectPoint(
+        'https://www.google.com/maps/dir/?api=1&destination=13.0827,80.2707',
+        13.0827,
+        80.2707,
+      );
     });
 
     test('at the edges of the world', () {

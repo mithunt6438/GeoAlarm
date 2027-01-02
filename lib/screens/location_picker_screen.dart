@@ -727,6 +727,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
                 IconButton(
                   icon: const Icon(Icons.close),
                   onPressed: () {
+                    _searchDebounce?.cancel();
+                    _searchSeq++;
                     _searchController.clear();
                     _onSearchChanged('');
                   },
